@@ -1,9 +1,24 @@
 import type { Metadata, Viewport } from "next";
+import { Outfit, JetBrains_Mono } from "next/font/google";
 import { eventMeta } from "@/config/hackathon";
 import "./globals.css";
 
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-outfit",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
-  themeColor: "#00060D",
+  themeColor: "#09090B",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -51,8 +66,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
-      <body className="min-h-screen bg-[#00060D] font-sans text-[#FAFAFA] antialiased selection:bg-[#FFCC00] selection:text-[#00060D]">
+    <html
+      lang="en"
+      className={`${outfit.variable} ${jetbrainsMono.variable} dark scroll-smooth`}
+    >
+      <body className="min-h-screen bg-[#09090B] font-sans text-[#FAFAFA] antialiased selection:bg-[#E0BE53] selection:text-[#09090B]">
         {children}
       </body>
     </html>

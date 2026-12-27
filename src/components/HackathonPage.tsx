@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { MotionConfig } from "framer-motion";
-import { AmbientBackdrop } from "./AmbientBackdrop";
 import { Navbar } from "./Navbar";
 import { Hero } from "./Hero";
 import { Tracks } from "./Tracks";
@@ -22,11 +21,10 @@ export function HackathonPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen text-[#F1F7FC]">
-        <AmbientBackdrop />
+      <div className="relative min-h-screen bg-[#09090B] text-[#FAFAFA]">
         <Navbar onOpenNotify={() => setNotifyOpen(true)} />
 
-        <main className="relative z-10">
+        <main>
           <Hero onOpenNotify={() => setNotifyOpen(true)} />
           <Tracks />
           <About />

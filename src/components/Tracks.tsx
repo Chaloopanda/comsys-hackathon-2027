@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -8,8 +8,6 @@ import {
   HelpCircle,
   Lock,
   MoveHorizontal,
-  Pause,
-  Play,
   Scan,
   Unlock,
 } from "lucide-react";
@@ -30,21 +28,6 @@ export function Tracks() {
   const revealed = featureFlags.tracksRevealed;
   const [split, setSplit] = useState(50);
   const [showBoxes, setShowBoxes] = useState(true);
-  const [autoSweep, setAutoSweep] = useState(false);
-
-  useEffect(() => {
-    if (!autoSweep) return;
-    let frame = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const elapsed = (now - start) / 1000;
-      const pct = 50 + Math.sin(elapsed * 1.15) * 38;
-      setSplit(Math.round(pct));
-      frame = window.requestAnimationFrame(tick);
-    };
-    frame = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(frame);
-  }, [autoSweep]);
 
   const trackOne = tracks[0];
   const trackTwo = tracks[1];
@@ -52,77 +35,59 @@ export function Tracks() {
   const TrackTwoIcon = iconMap[trackTwo.icon];
 
   return (
-    <section id="tracks" className="relative scroll-mt-24 py-20 sm:py-28">
+    <section
+      id="tracks"
+      className="scroll-mt-20 border-b border-white/10 bg-[#09090B] py-20 sm:py-28"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="01"
           eyebrow="Competition Tracks"
-          title="Two tracks. Live interactive vision showcase."
-          description="Drag the split slider right inside Track 01 (or press Auto-Sweep) to watch hazy frames restored before downstream classification. Track 02 unlocks once finalized."
+          title="Two tracks. One confirmed ML/DL vision pipeline."
+          description="Drag the optical split slider right inside Track 01 to preview how hazy input frames are restored before downstream classification. Track 02 will unlock once finalized by the committee."
         />
 
-        {/* TRACK 01 — Liquid Glass + Riso Offset Feature Stage */}
+        {/* TRACK 01 — Full-width Dramatic Feature Stage with Interactive Slider */}
         <motion.article
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5, ease: EASE }}
-          className="liquid-glass-riso mt-12 overflow-hidden rounded-3xl"
+          className="mt-12 overflow-hidden rounded-2xl border border-[#E0BE53]/40 bg-[#111115]"
         >
-          {/* Header Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 px-6 py-4 sm:px-8">
-            <div className="flex items-center gap-3.5">
-              <span
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E0BE53]/15 text-[#E0BE53] ring-1 ring-[#E0BE53]/30"
-              >
-                <TrackOneIcon className="h-5 w-5" strokeWidth={2.2} />
+          {/* Top header bar */}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 px-6 py-4 sm:px-8">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#E0BE53] text-[#09090B]">
+                <TrackOneIcon className="h-5 w-5" strokeWidth={2} />
               </span>
               <div>
-                <div className="font-mono text-xs font-bold text-[#E0BE53]">
+                <div className="font-mono text-xs font-semibold text-[#E0BE53]">
                   {trackOne.code} · Confirmed Domain
                 </div>
-                <h3 className="font-display text-xl font-bold text-[#F1F7FC] sm:text-2xl">
+                <h3 className="font-display text-xl font-bold text-[#FAFAFA] sm:text-2xl">
                   {trackOne.title}
                 </h3>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => setAutoSweep((prev) => !prev)}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold backdrop-blur-md transition-colors ${
-                  autoSweep
-                    ? "border-[#38BDF8] bg-[#0088CC]/30 text-[#F1F7FC]"
-                    : "border-white/20 bg-[#011523]/55 text-[#C3DAE8] hover:text-white"
-                }`}
-              >
-                {autoSweep ? (
-                  <Pause className="h-3.5 w-3.5" strokeWidth={2} />
-                ) : (
-                  <Play className="h-3.5 w-3.5" strokeWidth={2} />
-                )}
-                {autoSweep ? "Stop Sweep" : "Auto-Sweep"}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setShowBoxes((prev) => !prev)}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold backdrop-blur-md transition-colors ${
-                  showBoxes
-                    ? "border-[#E0BE53]/70 bg-[#E0BE53]/20 text-[#E0BE53]"
-                    : "border-white/20 bg-[#011523]/55 text-[#C3DAE8] hover:text-white"
-                }`}
-              >
-                <Scan className="h-3.5 w-3.5" strokeWidth={2} />
-                {showBoxes ? "Detections: On" : "Detections: Off"}
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setShowBoxes((prev) => !prev)}
+              className={`inline-flex cursor-pointer items-center gap-2 rounded-md border px-3.5 py-2 font-mono text-xs font-medium transition-colors ${
+                showBoxes
+                  ? "border-[#E0BE53]/60 bg-[#E0BE53]/15 text-[#E0BE53]"
+                  : "border-white/15 bg-white/[0.04] text-[#C4C4CC] hover:text-white"
+              }`}
+            >
+              <Scan className="h-3.5 w-3.5" strokeWidth={1.75} />
+              {showBoxes ? "Detections: On" : "Detections: Off"}
+            </button>
           </div>
 
           <div className="grid gap-0 lg:grid-cols-12">
-            {/* Interactive Slider */}
-            <div className="relative border-b border-white/15 bg-[#010E18] lg:col-span-7 lg:border-r lg:border-b-0">
+            {/* Interactive Dehaze -> Classify Split Slider */}
+            <div className="relative border-b border-white/10 bg-[#050507] lg:col-span-7 lg:border-r lg:border-b-0">
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <svg
                   viewBox="0 0 800 500"
@@ -131,31 +96,35 @@ export function Tracks() {
                   aria-label="Interactive architectural skyline demonstrating atmospheric haze removal and downstream classification"
                 >
                   <defs>
-                    <linearGradient id="skyRiso" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#01233D" />
-                      <stop offset="52%" stopColor="#0088CC" />
-                      <stop offset="100%" stopColor="#8FD2F0" />
+                    <linearGradient id="skyDramatic" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#0b2236" />
+                      <stop offset="55%" stopColor="#1e5e8a" />
+                      <stop offset="100%" stopColor="#8bbbd6" />
                     </linearGradient>
-                    <linearGradient id="waterRiso" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#034972" />
-                      <stop offset="100%" stopColor="#011523" />
+                    <linearGradient id="waterDramatic" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#133d5c" />
+                      <stop offset="100%" stopColor="#081624" />
                     </linearGradient>
                   </defs>
 
-                  <rect width="800" height="360" fill="url(#skyRiso)" />
-                  <circle cx="628" cy="108" r="40" fill="#F0D57C" opacity="0.96" />
+                  {/* Sky */}
+                  <rect width="800" height="360" fill="url(#skyDramatic)" />
+                  <circle cx="628" cy="108" r="38" fill="#F2D785" opacity="0.95" />
 
+                  {/* Distant ridges */}
                   <path
                     d="M0 322 Q130 245 270 296 T560 274 T800 255 L800 360 L0 360 Z"
-                    fill="#043A5E"
+                    fill="#163c59"
                   />
 
+                  {/* Academic skyline */}
                   <path
                     d="M0 340 L56 340 L56 270 L98 238 L140 270 L140 340 L200 340 L200 214 L282 214 L282 340 L318 340 L318 258 L360 236 L402 258 L402 340 L448 340 L448 178 L478 144 L508 178 L508 340 L572 340 L572 248 L656 248 L656 340 L724 340 L724 274 L772 274 L772 340 L800 340 L800 360 L0 360 Z"
-                    fill="#011523"
+                    fill="#091B2B"
                   />
 
-                  <g fill="#E0BE53" opacity="0.95">
+                  {/* Warm gold window lights */}
+                  <g fill="#E0BE53" opacity="0.92">
                     <rect x="220" y="238" width="12" height="18" rx="1" />
                     <rect x="248" y="238" width="12" height="18" rx="1" />
                     <rect x="220" y="272" width="12" height="18" rx="1" />
@@ -166,91 +135,91 @@ export function Tracks() {
                     <rect x="622" y="270" width="14" height="16" rx="1" />
                   </g>
 
-                  <rect y="360" width="800" height="140" fill="url(#waterRiso)" />
-                  <g fill="#E0BE53" opacity="0.24">
-                    <rect x="220" y="388" width="40" height="2.5" rx="1" />
-                    <rect x="466" y="394" width="26" height="2.5" rx="1" />
-                    <rect x="462" y="418" width="34" height="2.5" rx="1" />
-                    <rect x="594" y="404" width="42" height="2.5" rx="1" />
+                  {/* Water reflection */}
+                  <rect y="360" width="800" height="140" fill="url(#waterDramatic)" />
+                  <g fill="#E0BE53" opacity="0.18">
+                    <rect x="220" y="388" width="40" height="2" rx="1" />
+                    <rect x="466" y="394" width="26" height="2" rx="1" />
+                    <rect x="462" y="418" width="34" height="2" rx="1" />
+                    <rect x="594" y="404" width="42" height="2" rx="1" />
                   </g>
 
+                  {/* Toggleable downstream classification boxes */}
                   {showBoxes && (
                     <>
                       <g
                         stroke="#E0BE53"
-                        strokeWidth="2.2"
+                        strokeWidth="2"
                         fill="none"
-                        strokeDasharray="7 4"
+                        strokeDasharray="6 4"
                       >
-                        <rect x="436" y="138" width="84" height="206" rx="4" />
-                        <rect x="190" y="204" width="102" height="140" rx="4" />
-                        <rect x="562" y="238" width="104" height="106" rx="4" />
+                        <rect x="436" y="138" width="84" height="206" rx="3" />
+                        <rect x="190" y="204" width="102" height="140" rx="3" />
+                        <rect x="562" y="238" width="104" height="106" rx="3" />
                       </g>
-                      <g fontFamily="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" fontSize="11" fontWeight="700">
-                        <rect x="436" y="114" width="106" height="21" rx="4" fill="#FFCC00" />
-                        <text x="444" y="129" fill="#00060D">tower · 0.94</text>
+                      <g fontFamily="JetBrains Mono, monospace" fontSize="11" fontWeight="600">
+                        <rect x="436" y="116" width="102" height="20" rx="3" fill="#E0BE53" />
+                        <text x="443" y="130" fill="#09090B">tower · 0.94</text>
 
-                        <rect x="190" y="180" width="98" height="21" rx="4" fill="#FFCC00" />
-                        <text x="198" y="195" fill="#00060D">hall · 0.91</text>
+                        <rect x="190" y="182" width="94" height="20" rx="3" fill="#E0BE53" />
+                        <text x="197" y="196" fill="#09090B">hall · 0.91</text>
 
-                        <rect x="562" y="214" width="108" height="21" rx="4" fill="#2A3FE5" />
-                        <text x="570" y="229" fill="#FAFAFA">block · 0.89</text>
+                        <rect x="562" y="216" width="104" height="20" rx="3" fill="#2B8FD4" />
+                        <text x="569" y="230" fill="#FAFAFA">block · 0.89</text>
                       </g>
                     </>
                   )}
                 </svg>
 
-                {/* Atmospheric haze overlay */}
+                {/* Atmospheric haze input overlay clipped to split */}
                 <div
                   className="pointer-events-none absolute inset-0"
                   style={{
                     clipPath: `inset(0 ${100 - split}% 0 0)`,
                     background:
-                      "linear-gradient(180deg, rgba(214,230,242,0.88) 0%, rgba(190,212,228,0.82) 60%, rgba(172,196,214,0.78) 100%)",
-                    backdropFilter: "blur(5px)",
+                      "linear-gradient(180deg, rgba(214,224,234,0.88) 0%, rgba(196,208,220,0.82) 60%, rgba(178,192,206,0.78) 100%)",
+                    backdropFilter: "blur(4px)",
                   }}
                   aria-hidden="true"
                 />
 
-                <span className="pointer-events-none absolute top-3 left-3 rounded-lg border border-white/60 bg-white/85 px-2.5 py-1 font-mono text-[11px] font-bold text-[#011523] backdrop-blur-md">
+                {/* Corner labels */}
+                <span className="pointer-events-none absolute top-3 left-3 rounded bg-white/95 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#09090B]">
                   Hazy Input
                 </span>
-                <span className="pointer-events-none absolute top-3 right-3 rounded-lg border border-[#E0BE53]/50 bg-[#011523]/80 px-2.5 py-1 font-mono text-[11px] font-bold text-[#E0BE53] backdrop-blur-md">
+                <span className="pointer-events-none absolute top-3 right-3 rounded bg-[#09090B]/90 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#E0BE53] ring-1 ring-[#E0BE53]/40">
                   Dehazed + Classified
                 </span>
 
-                {/* Split line & Riso offset handle */}
+                {/* Drag divider & handle */}
                 <div
                   className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#E0BE53]"
                   style={{ left: `${split}%` }}
                   aria-hidden="true"
                 >
-                  <div
-                    className="absolute top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#020A13]/85 text-[#F5F7FA] backdrop-blur-md shadow-lg"
-                  >
-                    <MoveHorizontal className="h-5 w-5" strokeWidth={2.2} />
+                  <div className="absolute top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#09090B] bg-[#E0BE53] text-[#09090B] shadow-lg">
+                    <MoveHorizontal className="h-5 w-5" strokeWidth={2} />
                   </div>
                 </div>
 
+                {/* Accessible interactive range input */}
                 <input
                   type="range"
                   min={5}
                   max={95}
                   value={split}
-                  onChange={(e) => {
-                    setAutoSweep(false);
-                    setSplit(Number(e.target.value));
-                  }}
+                  onChange={(e) => setSplit(Number(e.target.value))}
                   aria-label="Compare hazy input with dehazed and classified view"
                   className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0 focus-visible:opacity-100"
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 bg-[#011523]/80 px-5 py-3 font-mono text-xs backdrop-blur-md">
-                <span className="text-[#9EB8CC]">
-                  Drag slider or run Auto-Sweep to preview restoration
+              {/* Slider control readout footer */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0E0E12] px-5 py-3 font-mono text-xs">
+                <span className="text-[#8B8B96]">
+                  Drag handle to inspect atmospheric restoration
                 </span>
-                <span className="font-bold tabular-nums text-[#E0BE53]">
+                <span className="font-semibold tabular-nums text-[#E0BE53]">
                   Clear view: {split}%
                 </span>
               </div>
@@ -259,33 +228,33 @@ export function Tracks() {
             {/* Track 01 Copy & Pipeline */}
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
               <div>
-                <p className="font-mono text-xs font-semibold text-[#38BDF8]">
+                <p className="font-mono text-xs font-medium text-[#2B8FD4]">
                   {trackOne.subtitle}
                 </p>
-                <p className="mt-3 text-base leading-relaxed text-[#D0E2EE]">
+                <p className="mt-3 text-base leading-relaxed text-[#C4C4CC]">
                   {trackOne.shortDescription}
                 </p>
 
                 {trackOne.pipeline && (
                   <div className="mt-6 space-y-2.5">
-                    <p className="font-mono text-xs text-[#9EB8CC]">
-                      Expected Pipeline
+                    <p className="font-mono text-xs text-[#8B8B96]">
+                      Expected pipeline
                     </p>
                     {trackOne.pipeline.map((node, i) => (
                       <div
                         key={node.step}
-                        className="flex items-center gap-3 rounded-xl border border-white/15 bg-[#011523]/55 px-4 py-2.5 backdrop-blur-md"
+                        className="flex items-center gap-3 rounded-lg border border-white/10 bg-[#09090B] px-4 py-2.5"
                       >
                         <span className="font-mono text-xs font-bold tabular-nums text-[#E0BE53]">
                           {node.step}
                         </span>
-                        <span className="flex-1 text-sm font-semibold text-[#F1F7FC]">
+                        <span className="flex-1 text-sm font-medium text-[#FAFAFA]">
                           {node.label}
                         </span>
                         {i < trackOne.pipeline!.length - 1 && (
                           <ArrowRight
-                            className="h-4 w-4 text-[#38BDF8]"
-                            strokeWidth={1.75}
+                            className="h-4 w-4 text-[#8B8B96]"
+                            strokeWidth={1.5}
                           />
                         )}
                       </div>
@@ -297,7 +266,7 @@ export function Tracks() {
                   {trackOne.keywords.map((kw) => (
                     <span
                       key={kw}
-                      className="rounded-lg border border-[#38BDF8]/30 bg-[#0088CC]/15 px-2.5 py-1 font-mono text-xs text-[#E1F3FC]"
+                      className="rounded border border-white/12 bg-white/[0.04] px-2.5 py-1 font-mono text-xs text-[#C4C4CC]"
                     >
                       {kw}
                     </span>
@@ -305,16 +274,16 @@ export function Tracks() {
                 </div>
               </div>
 
-              <div className="mt-6 flex items-start gap-2.5 border-t border-white/15 pt-4 text-xs leading-relaxed text-[#9EB8CC]">
+              <div className="mt-6 flex items-start gap-2.5 border-t border-white/10 pt-4 text-xs leading-relaxed text-[#8B8B96]">
                 {!revealed && trackOne.isLocked ? (
                   <Lock
                     className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E0BE53]"
-                    strokeWidth={2}
+                    strokeWidth={1.75}
                   />
                 ) : (
                   <Unlock
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#4ADE80]"
-                    strokeWidth={2}
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#22C55E]"
+                    strokeWidth={1.75}
                   />
                 )}
                 <span>{trackOne.problemStatementNote}</span>
@@ -323,32 +292,32 @@ export function Tracks() {
           </div>
         </motion.article>
 
-        {/* TRACK 02 — Liquid Glass TBA Card */}
+        {/* TRACK 02 — Stark Monolith TBA Card */}
         <motion.article
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45, delay: 0.08, ease: EASE }}
-          className="liquid-card mt-6 flex flex-col justify-between gap-6 rounded-2xl p-6 sm:p-8 lg:flex-row lg:items-center"
+          className="mt-6 flex flex-col justify-between gap-6 rounded-2xl border border-dashed border-white/25 bg-[#111115]/70 p-6 sm:p-8 lg:flex-row lg:items-center"
         >
           <div className="flex max-w-2xl items-start gap-4">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-[#A7B8C9] ring-1 ring-white/10">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-[#09090B] text-[#8B8B96]">
               <TrackTwoIcon className="h-5 w-5" strokeWidth={1.75} />
             </span>
             <div>
-              <div className="text-xs font-medium text-[#8DA2B5]">
-                {trackTwo.code} · Under finalization
+              <div className="font-mono text-xs font-semibold text-[#8B8B96]">
+                {trackTwo.code} · Under Finalization
               </div>
-              <h3 className="mt-1 text-xl font-semibold text-[#F5F7FA]">
+              <h3 className="mt-1 font-display text-2xl font-bold text-[#FAFAFA]">
                 {trackTwo.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#A7B8C9]">
+              <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
                 {trackTwo.shortDescription}
               </p>
             </div>
           </div>
 
-          <div className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] px-4 py-2 text-xs font-medium text-[#E0BE53]">
+          <div className="flex shrink-0 items-center gap-2 rounded-md border border-white/15 bg-[#09090B] px-4 py-2.5 font-mono text-xs font-semibold text-[#E0BE53]">
             <Lock className="h-3.5 w-3.5" strokeWidth={1.75} />
             Official Brief TBA
           </div>

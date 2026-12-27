@@ -1,170 +1,82 @@
 @import "tailwindcss";
 
-@theme inline {
-  --color-bg: #020a13;
-  --color-navy: #011523;
-  --color-surface: rgba(255, 255, 255, 0.04);
-  --color-ink: #f5f7fa;
-  --color-ink-secondary: #a7b8c9;
-  --color-ink-muted: #768a9e;
-  --color-comsys-blue: #0088cc;
-  --color-sky: #38bdf8;
-  --color-gold: #e0be53;
+/*
+ * COMSYS Hackathon 2027 — Dramatic × COMSYS Design System
+ * Built from imported skills:
+ * - dramatic (bergside/awesome-design-skills) — #09090B / #FAFAFA / Outfit / high-contrast
+ * - COMSYS heritage palette — Trust Gold (#E0BE53) + Institutional Blue (#2B8FD4)
+ * - unslop craft discipline (heydamir/unslop, CC BY 4.0) — crisp contrast, zero fake slop
+ */
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-    "Helvetica Neue", system-ui, "Segoe UI", Arial, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-    "SF Pro Text", "Helvetica Neue", system-ui, "Segoe UI", Arial, sans-serif;
-  --font-mono: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-    "Helvetica Neue", system-ui, "Segoe UI", Arial, sans-serif;
+@theme inline {
+  --color-stage: #09090b;
+  --color-surface: #111115;
+  --color-raised: #18181e;
+  --color-ink: #fafafa;
+  --color-ink-secondary: #c4c4cc;
+  --color-ink-muted: #8b8b96;
+  --color-gold: #e0be53;
+  --color-gold-bright: #ecd073;
+  --color-comsys-blue: #2b8fd4;
+  --color-positive: #22c55e;
+
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
   color-scheme: dark;
-  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --hairline: rgba(250, 250, 250, 0.1);
+  --hairline-strong: rgba(250, 250, 250, 0.22);
+  --ease-dramatic: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #020a13;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-    "SF Pro Text", "Helvetica Neue", system-ui, "Segoe UI", Arial, sans-serif;
+  background-color: #09090b;
 }
 
 body {
-  background-color: #020a13;
-  color: #f5f7fa;
+  background-color: #09090b;
+  color: #fafafa;
   overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-.font-display,
-.font-mono,
-.font-sans {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-    "SF Pro Text", "Helvetica Neue", system-ui, "Segoe UI", Arial, sans-serif;
+.font-display {
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+.stage-panel {
+  background-color: #111115;
+  border: 1px solid var(--hairline);
 }
 
-/* Clean Apple-grade Liquid Glass */
-.liquid-glass {
-  background: rgba(10, 22, 36, 0.58);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 20px 50px -24px rgba(0, 0, 0, 0.65);
+.stage-panel-hover {
+  background-color: #111115;
+  border: 1px solid var(--hairline);
+  transition: border-color 180ms var(--ease-dramatic),
+    background-color 180ms var(--ease-dramatic);
 }
 
-.liquid-glass-riso {
-  background: rgba(9, 21, 35, 0.62);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.15),
-    0 24px 64px -24px rgba(0, 0, 0, 0.72);
-  transition: border-color 220ms var(--ease-apple);
+.stage-panel-hover:hover {
+  border-color: rgba(224, 190, 83, 0.55);
+  background-color: #15151b;
 }
 
-.liquid-glass-riso:hover {
-  border-color: rgba(224, 190, 83, 0.35);
+/* Subtle architectural grid lines for dramatic hero depth */
+.hero-lines {
+  background-image: linear-gradient(
+      to right,
+      rgba(250, 250, 250, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(250, 250, 250, 0.04) 1px, transparent 1px);
+  background-size: 96px 96px;
 }
 
-.liquid-card {
-  background: rgba(255, 255, 255, 0.032);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition:
-    background-color 200ms var(--ease-apple),
-    border-color 200ms var(--ease-apple),
-    transform 200ms var(--ease-apple);
-}
-
-.liquid-card:hover {
-  background: rgba(255, 255, 255, 0.055);
-  border-color: rgba(255, 255, 255, 0.18);
-  transform: translateY(-1px);
-}
-
-/* Primary & Secondary Apple-style glass buttons */
-.btn-riso-gold {
-  background: #e0be53;
-  color: #020a13;
-  font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  transition:
-    background-color 180ms var(--ease-apple),
-    transform 150ms var(--ease-apple);
-}
-
-.btn-riso-gold:hover {
-  background: #ecd073;
-}
-
-.btn-riso-gold:active {
-  transform: scale(0.98);
-}
-
-.btn-liquid-glass {
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #f5f7fa;
-  transition:
-    background-color 180ms var(--ease-apple),
-    border-color 180ms var(--ease-apple),
-    transform 150ms var(--ease-apple);
-}
-
-.btn-liquid-glass:hover {
-  background: rgba(255, 255, 255, 0.11);
-  border-color: rgba(255, 255, 255, 0.26);
-}
-
-.btn-liquid-glass:active {
-  transform: scale(0.98);
-}
-
-/* Calm drifting ambient aurora */
-@keyframes aurora-a {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(6%, 8%, 0) scale(1.08);
-  }
-}
-
-@keyframes aurora-b {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1.04);
-  }
-  50% {
-    transform: translate3d(-7%, -6%, 0) scale(0.94);
-  }
-}
-
-.aurora-blue {
-  animation: aurora-a 24s ease-in-out infinite;
-}
-
-.aurora-gold {
-  animation: aurora-b 28s ease-in-out infinite;
-}
-
-@keyframes marquee-smooth {
+/* Subtle slow marquee for the structural ticker band */
+@keyframes comsys-marquee {
   0% {
     transform: translateX(0);
   }
@@ -176,7 +88,7 @@ body {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-smooth 34s linear infinite;
+  animation: comsys-marquee 32s linear infinite;
 }
 
 .marquee-track:hover {
@@ -184,8 +96,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aurora-blue,
-  .aurora-gold,
   .marquee-track {
     animation: none;
   }
@@ -195,12 +105,12 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #020a13;
+  background: #09090b;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(250, 250, 250, 0.2);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(224, 190, 83, 0.55);
+  background: #e0be53;
 }
