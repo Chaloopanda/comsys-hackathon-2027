@@ -1,99 +1,97 @@
-"use client";
-
 import React from "react";
-import { motion } from "framer-motion";
-import { Check } from "lucide-react";
 import { judgingCriteria, rulesAndEligibility } from "@/config/hackathon";
-import { SectionHeader } from "./SectionHeader";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const SEGMENT_TONES = [
+  "bg-[#E8BD54]",
+  "bg-[#C6A55B]",
+  "bg-[#8F7A47]",
+  "bg-[#4A463B]",
+] as const;
 
 export function Guidelines() {
   return (
     <section
       id="guidelines"
-      className="scroll-mt-20 border-b border-white/10 bg-[#0C0C10] py-20 sm:py-28"
+      className="border-t border-[#292929] bg-[#111111] py-20 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          index="06"
-          eyebrow="Rules & Evaluation"
-          title="Strict standards. Zero guesswork."
-          description="Guidelines for team eligibility, reproducible ML/DL codebases, and the tentative rubric used during evaluation."
-        />
+      <div className="editorial-shell">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <h2 className="font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.0] font-semibold tracking-[-0.035em] text-[#F5F3EE]">
+              Rules &amp; Evaluation
+            </h2>
+          </div>
+          <p className="max-w-[44ch] text-[15px] leading-[1.6] text-[#A6A6A6] lg:col-span-5">
+            Tentative rubric and submission expectations. Final weights publish
+            with the official Track 01 and Track 02 rulebooks.
+          </p>
+        </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-12">
-          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
-            {rulesAndEligibility.map((category, idx) => (
-              <motion.div
-                key={category.title}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.35, delay: idx * 0.04, ease: EASE }}
-                className="stage-panel rounded-2xl p-6"
-              >
-                <h3 className="font-display text-lg font-bold text-[#FAFAFA]">
-                  {category.title}
-                </h3>
-                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[#A1A1AA]">
-                  {category.points.map((point) => (
-                    <li key={point} className="flex items-start gap-2.5">
-                      <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#E0BE53]"
-                        strokeWidth={2}
-                      />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
+        {/* Tasteful proportional horizontal rubric graphic (not a dashboard) */}
+        <div className="mt-14 border-t border-b border-[#292929] py-10">
+          <p className="font-mono text-[12px] tracking-[0.03em] text-[#C6A55B]">
+            Tentative evaluation weighting
+          </p>
+
+          <div
+            role="img"
+            aria-label="Evaluation weights: Quantitative performance 35%, Methodology and rigor 30%, Reproducibility and code 20%, Presentation and clarity 15%"
+            className="mt-5 flex h-3 w-full gap-[2px] overflow-hidden"
+          >
+            {judgingCriteria.map((criterion, idx) => (
+              <div
+                key={criterion.label}
+                style={{ width: `${criterion.weight}%` }}
+                className={`${SEGMENT_TONES[idx % SEGMENT_TONES.length]} h-full`}
+              />
             ))}
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.4, delay: 0.08, ease: EASE }}
-            className="stage-panel flex flex-col rounded-2xl p-6 sm:p-8 lg:col-span-5"
-          >
-            <div className="flex items-baseline justify-between gap-2 border-b border-white/10 pb-4">
-              <h3 className="font-display text-xl font-bold text-[#FAFAFA]">
-                Evaluation Rubric
-              </h3>
-              <span className="font-mono text-xs text-[#E0BE53]">Tentative</span>
-            </div>
-
-            <div className="mt-6 flex-1 space-y-6">
-              {judgingCriteria.map((criterion) => (
-                <div key={criterion.label}>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-sm font-semibold text-[#FAFAFA]">
-                      {criterion.label}
-                    </span>
-                    <span className="font-mono text-xs font-bold tabular-nums text-[#E0BE53]">
-                      {criterion.weight}
-                    </span>
-                  </div>
-                  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/[0.08]">
-                    <div
-                      className="h-full rounded-full bg-[#E0BE53]"
-                      style={{ width: criterion.weight }}
-                    />
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-[#8B8B96]">
-                    {criterion.description}
-                  </p>
+          <div className="mt-7 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {judgingCriteria.map((criterion, idx) => (
+              <div key={criterion.label} className="space-y-2">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className={`inline-block h-2.5 w-2.5 shrink-0 ${
+                      SEGMENT_TONES[idx % SEGMENT_TONES.length]
+                    }`}
+                  />
+                  <span className="font-display text-[28px] font-medium tracking-[-0.02em] text-[#F5F3EE] tabular-nums">
+                    {criterion.weight}%
+                  </span>
                 </div>
-              ))}
-            </div>
+                <h3 className="font-display text-[17px] font-medium text-[#F5F3EE]">
+                  {criterion.label}
+                </h3>
+                <p className="text-[14px] leading-[1.55] text-[#898989]">
+                  {criterion.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
 
-            <p className="mt-6 border-t border-white/10 pt-4 font-mono text-xs text-[#8B8B96]">
-              Final scoring formulas (e.g., restoration quality &amp; F1 on Track 01)
-              release with the official rulebook.
-            </p>
-          </motion.div>
+        {/* Open document-style rules layout */}
+        <div className="mt-14 grid grid-cols-1 gap-x-14 gap-y-12 md:grid-cols-2">
+          {rulesAndEligibility.map((category) => (
+            <div key={category.title} className="border-t border-[#292929] pt-6">
+              <h3 className="font-display text-[22px] font-medium tracking-[-0.02em] text-[#F5F3EE]">
+                {category.title}
+              </h3>
+              <ul className="mt-4 space-y-3 text-[15px] leading-[1.6] text-[#A6A6A6]">
+                {category.points.map((point) => (
+                  <li key={point} className="flex gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="mt-[10px] h-[1px] w-3 shrink-0 bg-[#C6A55B]"
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>

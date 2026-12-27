@@ -1,16 +1,6 @@
-"use client";
-
 import React from "react";
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import {
-  featureFlags,
-  teamMembers,
-  trustLeadership,
-} from "@/config/hackathon";
-import { SectionHeader } from "./SectionHeader";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+import { featureFlags, teamMembers, trustLeadership } from "@/config/hackathon";
 
 export function Team() {
   const showJury = featureFlags.juryRevealed && teamMembers.length > 0;
@@ -18,95 +8,79 @@ export function Team() {
   return (
     <section
       id="team"
-      className="scroll-mt-20 border-b border-white/10 bg-[#0C0C10] py-20 sm:py-28"
+      className="border-t border-[#292929] bg-[#111111] py-20 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          index="08"
-          eyebrow="Leadership"
-          title="COMSYS Educational Trust."
-          description="Publicly listed trustees from comsystrust.org. The 2027 problem-setters, mentors, and jury panel will be added once confirmed."
-          align="center"
-        />
-
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {trustLeadership.map((leader, idx) => (
-            <motion.div
-              key={leader.name}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.35, delay: idx * 0.03, ease: EASE }}
-              className="stage-panel-hover flex flex-col rounded-xl p-5"
-            >
-              <span className="font-mono text-[11px] font-semibold text-[#E0BE53]">
-                {leader.role}
-              </span>
-              <h3 className="mt-2 font-display text-lg font-bold text-[#FAFAFA]">
-                {leader.name}
-              </h3>
-              <p className="mt-1 flex-1 text-xs text-[#8B8B96]">
-                {leader.affiliation}
-              </p>
-              {leader.profileUrl && (
-                <a
-                  href={leader.profileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-1 font-mono text-xs text-[#C4C4CC] transition-colors hover:text-[#E0BE53]"
-                >
-                  Profile
-                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                </a>
-              )}
-            </motion.div>
-          ))}
-
-          <div className="flex flex-col justify-between rounded-xl border border-dashed border-white/25 bg-[#111115]/50 p-5">
-            <div>
-              <span className="font-mono text-[11px] font-semibold text-[#2B8FD4]">
-                2027 Edition
-              </span>
-              <h3 className="mt-2 font-display text-lg font-bold text-[#FAFAFA]">
-                Problem-Setters &amp; Jury
-              </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#8B8B96]">
-                Organizing leads, reviewers, and mentors will be listed here when
-                confirmed.
-              </p>
-            </div>
-            <span className="mt-4 font-mono text-xs text-[#E0BE53]">
-              Announcing Soon
-            </span>
+      <div className="editorial-shell">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <h2 className="font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.0] font-semibold tracking-[-0.035em] text-[#F5F3EE]">
+              Leadership
+            </h2>
           </div>
+          <p className="max-w-[44ch] text-[15px] leading-[1.6] text-[#A6A6A6] lg:col-span-5">
+            Trustees of COMSYS Educational Trust. The 2027 problem-setting
+            committee, mentors, and jury roster will be published when
+            confirmed.
+          </p>
         </div>
+
+        {/* Cleanly typeset directory — zero fake portraits */}
+        <ul className="mt-14 divide-y divide-[#292929] border-t border-b border-[#292929]">
+          {trustLeadership.map((member) => (
+            <li
+              key={member.name}
+              className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+            >
+              <span className="font-mono text-[12px] tracking-[0.03em] text-[#C6A55B] sm:col-span-3">
+                {member.role}
+              </span>
+              <span className="font-display text-[20px] font-medium tracking-[-0.015em] text-[#F5F3EE] sm:col-span-5">
+                {member.name}
+              </span>
+              <span className="sm:col-span-4 sm:text-right">
+                {member.profileUrl ? (
+                  <a
+                    href={member.profileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[36px] items-center gap-1 text-[13px] font-medium text-[#A6A6A6] underline decoration-[#292929] underline-offset-4 transition-colors hover:text-[#E8BD54] hover:decoration-[#E8BD54]"
+                  >
+                    {member.profileLabel ?? "Official profile"}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                ) : (
+                  <span className="text-[13px] text-[#898989]">
+                    {member.affiliation}
+                  </span>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
 
         {showJury && (
           <div className="mt-14">
-            <h3 className="mb-6 text-center font-display text-2xl font-bold text-[#FAFAFA]">
+            <h3 className="font-mono text-[12px] tracking-[0.04em] text-[#C6A55B]">
               2027 Committee &amp; Jury
             </h3>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {teamMembers.map((member) => (
-                <div
-                  key={`${member.name}-${member.role}`}
-                  className="stage-panel rounded-xl p-5"
+            <ul className="mt-4 divide-y divide-[#292929] border-t border-b border-[#292929]">
+              {teamMembers.map((person) => (
+                <li
+                  key={person.name}
+                  className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6"
                 >
-                  <span className="font-mono text-[11px] text-[#8B8B96]">
-                    {member.category}
+                  <span className="font-mono text-[12px] text-[#898989] sm:col-span-3">
+                    {person.category}
                   </span>
-                  <h4 className="mt-2 font-display text-base font-bold text-[#FAFAFA]">
-                    {member.name}
-                  </h4>
-                  <p className="mt-0.5 text-xs font-medium text-[#E0BE53]">
-                    {member.role}
-                  </p>
-                  <p className="mt-1 text-xs text-[#8B8B96]">
-                    {member.affiliation}
-                  </p>
-                </div>
+                  <span className="font-display text-[20px] font-medium text-[#F5F3EE] sm:col-span-5">
+                    {person.name}
+                  </span>
+                  <span className="text-[14px] text-[#A6A6A6] sm:col-span-4 sm:text-right">
+                    {person.role} · {person.affiliation}
+                  </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         )}
       </div>

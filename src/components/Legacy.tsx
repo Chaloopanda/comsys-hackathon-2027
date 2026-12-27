@@ -1,75 +1,81 @@
-"use client";
-
 import React from "react";
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { pastEditions } from "@/config/hackathon";
-import { SectionHeader } from "./SectionHeader";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Legacy() {
   return (
     <section
       id="legacy"
-      className="scroll-mt-20 border-b border-white/10 bg-[#09090B] py-20 sm:py-28"
+      className="border-t border-[#292929] bg-[#111111] py-20 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          index="03"
-          eyebrow="Past Editions"
-          title="Six editions built before 2027."
-          description="Official COMSYS Hackathon archives (2023–2025) alongside the COMSYS and ICDEC conference series (including COMSYS 2026 in Prague and ICDEC 2026 at SVNIT Surat)."
-        />
+      <div className="editorial-shell">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <h2 className="font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.0] font-semibold tracking-[-0.035em] text-[#F5F3EE]">
+              Past Editions
+            </h2>
+          </div>
+          <p className="max-w-[46ch] text-[15px] leading-[1.6] text-[#A6A6A6] lg:col-span-5">
+            Six verified COMSYS hackathons held between 2023 and 2025 across
+            NLP, climate forecasting, speech, adverse-condition vision, and
+            audio forensics.
+          </p>
+        </div>
 
-        <div className="mt-14 divide-y divide-white/10 border-y border-white/10">
-          {pastEditions.map((item, idx) => (
-            <motion.article
-              key={item.edition}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.4, delay: idx * 0.05, ease: EASE }}
-              className="group grid gap-5 py-9 transition-colors hover:bg-white/[0.02] md:grid-cols-12 md:items-center md:gap-8 md:px-4"
+        <ol className="mt-14 divide-y divide-[#292929] border-t border-b border-[#292929]">
+          {pastEditions.map((ed) => (
+            <li
+              key={ed.edition}
+              className="group grid grid-cols-1 gap-4 py-8 transition-colors duration-150 lg:grid-cols-12 lg:items-start lg:gap-8"
             >
-              <div className="md:col-span-2">
-                <div className="font-display text-4xl font-black tabular-nums tracking-[-0.04em] text-white/25 transition-colors group-hover:text-[#E0BE53]">
-                  {item.year}
-                </div>
+              {/* Year + Edition number */}
+              <div className="flex items-baseline gap-4 lg:col-span-2 lg:flex-col lg:gap-1">
+                <span className="font-display text-[34px] leading-none font-medium tracking-[-0.03em] text-[#F5F3EE] tabular-nums lg:text-[42px]">
+                  {ed.year}
+                </span>
+                <span className="font-mono text-[12px] tracking-[0.04em] text-[#C6A55B] tabular-nums">
+                  No. {ed.number}
+                </span>
               </div>
 
-              <div className="md:col-span-4">
-                <h3 className="font-display text-2xl font-bold text-[#FAFAFA]">
-                  {item.edition}
+              {/* Title + association + concise summary */}
+              <div className="lg:col-span-6">
+                <h3 className="font-display text-[22px] font-medium tracking-[-0.02em] text-[#F5F3EE] sm:text-[24px]">
+                  {ed.edition}
                 </h3>
-                <p className="mt-1 font-mono text-xs text-[#2B8FD4]">
-                  {item.association} · {item.venue}
+                <p className="mt-1 font-mono text-[12px] text-[#898989]">
+                  {ed.association} · {ed.venue}
                 </p>
-                <p className="mt-2 inline-block rounded bg-white/[0.06] px-2.5 py-1 font-mono text-xs font-medium text-[#E0BE53]">
-                  {item.stats}
-                </p>
-              </div>
-
-              <div className="md:col-span-4">
-                <p className="text-sm leading-relaxed text-[#A1A1AA]">
-                  {item.summary}
+                <p className="mt-3 max-w-[58ch] text-[15px] leading-[1.6] text-[#A6A6A6]">
+                  {ed.summary}
                 </p>
               </div>
 
-              <div className="md:col-span-2 md:text-right">
+              {/* Verified stats + accurate source label */}
+              <div className="flex flex-wrap items-center justify-between gap-4 lg:col-span-4 lg:flex-col lg:items-end lg:gap-3 lg:text-right">
+                <p className="font-mono text-[12px] text-[#F5F3EE]/90 tabular-nums">
+                  {ed.stats}
+                </p>
                 <a
-                  href={item.sourceUrl}
+                  href={ed.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-3.5 py-2 font-mono text-xs font-semibold text-[#FAFAFA] transition-colors hover:border-[#E0BE53] hover:bg-[#E0BE53] hover:text-[#09090B]"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 text-[13px] font-medium text-[#C6A55B] underline decoration-[#292929] underline-offset-4 transition-colors duration-150 hover:text-[#E8BD54] hover:decoration-[#E8BD54]"
                 >
-                  Archive
-                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
+                  {ed.sourceLabel}
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
-            </motion.article>
+            </li>
           ))}
-        </div>
+        </ol>
+
+        <p className="mt-6 max-w-[70ch] text-[13px] leading-relaxed text-[#898989]">
+          Note: Direct hackathon archive pages exist for Editions 01–03 on
+          comsystrust.org. Editions 04–06 link to their parent conference
+          portals. The 2027 hackathon venue is separate from prior conference
+          locations.
+        </p>
       </div>
     </section>
   );

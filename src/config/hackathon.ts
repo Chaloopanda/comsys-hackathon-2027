@@ -3,28 +3,25 @@
  * COMSYS HACKATHON 2027 — SINGLE SOURCE OF TRUTH CONFIGURATION
  * ============================================================================
  *
- * Grounded in official COMSYS Educational Trust portals:
+ * Grounded in official COMSYS Educational Trust records:
  * - Trust Portal:      https://comsystrust.org
  * - Conference Portal: https://comsysconf.org
  * - Official Motto:    "Always Ahead in Technology"
- * - Palette:           Deep Navy (#011523), COMSYS Blue (#0088cc / #026191),
- *                      Trust Gold (#e0be53 / #b49843), Crisp White (#ffffff),
- *                      and Sky Tint (#f2f8f9).
  *
- * How to update when official 2027 details are finalized:
+ * Updating TBA details once finalized:
  * 1. Event dates: Set `eventMeta.targetDateISO` (e.g. "2027-02-11T09:00:00+05:30"),
  *    update `dateDisplay`, and flip `featureFlags.showLiveCountdown` to `true`.
- * 2. Registration: Paste your Unstop / Devfolio / Google Form URL into
- *    `eventMeta.registrationUrl`. All CTAs switch to "Register Now".
- * 3. Track 02: Update `tracks[1]` once the second track theme is finalized,
- *    and flip `featureFlags.tracksRevealed` to `true` when datasets/statements drop.
- * 4. Notify Me form: Optionally add a free Formspree or Web3Forms URL to
- *    `eventMeta.notifyEndpoint`. Leave `null` for clean client-side preview mode.
+ * 2. Registration: Paste Unstop / Devfolio / Google Form URL into
+ *    `eventMeta.registrationUrl`. All primary CTAs switch to "Register now".
+ * 3. Track 02: Update `tracks[1]` once confirmed, and flip
+ *    `featureFlags.tracksRevealed` to `true` when official datasets release.
+ * 4. Prizes: Update `prizes` amounts and flip `featureFlags.prizesRevealed`.
+ * 5. Notify Me form: Add a Formspree or Web3Forms endpoint to
+ *    `eventMeta.notifyEndpoint`. While `null`, the modal honestly explains
+ *    that no live signup endpoint is connected and directs users to email.
  */
 
-export type TrackIconName = "Eye" | "HelpCircle";
-
-export type SocialPlatform = "github" | "linkedin" | "website" | "email";
+export type SocialPlatform = "website" | "email";
 
 export interface SocialLink {
   platform: SocialPlatform;
@@ -45,15 +42,14 @@ export interface EventMeta {
   trustRegn: string;
   registeredAddress: string;
   eyebrowText: string;
-  /** ISO 8601 date string for live countdown. Leave `null` while TBA. */
+  /** ISO 8601 date string for optional countdown. Leave `null` while TBA. */
   targetDateISO: string | null;
   dateDisplay: string;
   venue: string;
-  venueShort: string;
   mode: string;
-  modeShort: string;
   teamSizeLabel: string;
   teamSizeShort: string;
+  registrationStatus: string;
   registrationUrl: string | null;
   unstopOrDevfolioUrl: string | null;
   notifyEndpoint: string | null;
@@ -69,21 +65,13 @@ export interface FeatureFlags {
   tracksRevealed: boolean;
   prizesRevealed: boolean;
   sponsorsRevealed: boolean;
-  /** When false, shows confirmed Trust Leadership with Jury/Problem-Setters marked TBA. */
   juryRevealed: boolean;
-}
-
-export interface StatItem {
-  id: string;
-  value: string;
-  label: string;
-  detail: string;
-  isTentative?: boolean;
 }
 
 export interface PipelineStep {
   step: string;
   label: string;
+  detail: string;
 }
 
 export interface TrackItem {
@@ -91,33 +79,38 @@ export interface TrackItem {
   code: string;
   title: string;
   subtitle: string;
-  icon: TrackIconName;
-  statusBadge: string;
+  statusNote: string;
   isConfirmedFocus: boolean;
   shortDescription: string;
-  keywords: string[];
   pipeline?: PipelineStep[];
   problemStatementNote: string;
-  isLocked: boolean;
+}
+
+export interface EligibilityFact {
+  label: string;
+  value: string;
+  note: string;
 }
 
 export interface PastEdition {
   edition: string;
+  number: string;
   year: string;
   association: string;
   venue: string;
   stats: string;
   summary: string;
   sourceUrl: string;
+  sourceLabel: string;
+  /** Distinguish dedicated hackathon archive pages from parent conference portals. */
+  isDirectArchive: boolean;
 }
 
 export interface TimelinePhase {
   phase: string;
   title: string;
-  dateLabel: string;
   description: string;
   deliverable: string;
-  status: "upcoming" | "active" | "completed";
 }
 
 export interface PrizeTier {
@@ -125,12 +118,11 @@ export interface PrizeTier {
   rank: number;
   label: string;
   title: string;
-  amount: string;
-  highlight?: boolean;
-  perks: string[];
+  amount: string | null;
+  citation: string;
 }
 
-export interface PerkItem {
+export interface RecognitionItem {
   title: string;
   description: string;
 }
@@ -142,7 +134,7 @@ export interface RuleCategory {
 
 export interface JudgingCriterion {
   label: string;
-  weight: string;
+  weight: number;
   description: string;
 }
 
@@ -150,7 +142,6 @@ export interface SponsorItem {
   name: string;
   tier: "Title" | "Platinum" | "Gold" | "Academic" | "Community";
   websiteUrl: string;
-  monogram: string;
   tagline: string;
 }
 
@@ -159,6 +150,7 @@ export interface TrustMember {
   role: string;
   affiliation: string;
   profileUrl?: string;
+  profileLabel?: string;
 }
 
 export interface TeamMember {
@@ -174,39 +166,48 @@ export interface FAQItem {
   answer: string;
 }
 
+export interface PhotoCredit {
+  id: string;
+  title: string;
+  author: string;
+  originalUrl: string;
+  licence: string;
+  licenceUrl: string;
+  modification: string;
+}
+
 /* -------------------------------------------------------------------------- */
 /* 1. EVENT METADATA                                                          */
 /* -------------------------------------------------------------------------- */
 export const eventMeta: EventMeta = {
   name: "COMSYS Hackathon 2027",
-  shortName: "COMSYS Hackathon '27",
+  shortName: "COMSYS ’27",
   editionLabel: "2027 Edition",
   motto: "Always Ahead in Technology",
-  tagline: "Academic Research Meets Applied Engineering",
+  tagline: "Two independent tracks in computing and applied research.",
   subheadline:
-    "Organized by the COMSYS Educational Trust (Kolkata, India) — continuing the tradition of rigorous machine learning, computer vision, and applied computing competitions alongside the COMSYS academic ecosystem.",
+    "Academic computer vision and applied computing competition organized by COMSYS Educational Trust, Kolkata.",
   organizer: "COMSYS Educational Trust",
   organizerUrl: "https://comsystrust.org",
   conferenceUrl: "https://comsysconf.org",
-  trustRegn: "Regn No. IV-190200076 / 2022 • Date: 11/02/2022",
+  trustRegn: "Regn No. IV-190200076 / 2022 · Date: 11/02/2022",
   registeredAddress:
     "Flat – A, 2nd Floor, 45A, K.M. Naskar Road, Wireless Office, Regent Park, Kolkata – 700040, West Bengal, India",
-  eyebrowText: "COMSYS Educational Trust • Kolkata, India",
+  eyebrowText: "COMSYS Educational Trust · Kolkata",
   targetDateISO: null, // EDIT HERE: e.g. "2027-02-11T09:00:00+05:30"
-  dateDisplay: "TBA • 2027",
-  venue: "TBA — Announcing Soon",
-  venueShort: "TBA",
-  mode: "TBA (Online / Hybrid)",
-  modeShort: "TBA",
-  teamSizeLabel: "1–4 Members [Tentative]",
-  teamSizeShort: "1–4 Members",
+  dateDisplay: "Dates to be announced",
+  venue: "To be announced",
+  mode: "Online / Hybrid (to be confirmed)",
+  teamSizeLabel: "1–4 members (tentative)",
+  teamSizeShort: "1–4 members",
+  registrationStatus: "Registration not yet open",
   registrationUrl: null, // EDIT HERE: Unstop / Devfolio / Google Form URL
   unstopOrDevfolioUrl: null,
-  notifyEndpoint: null, // EDIT HERE: Optional Formspree / Web3Forms endpoint
+  notifyEndpoint: null, // EDIT HERE: Optional Formspree / Web3Forms POST URL
   sponsorProspectusUrl: null,
   contactEmail: "comsyseducationaltrust@gmail.com",
   sponsorEmail: "comsyseducationaltrust@gmail.com",
-  siteUrl: "https://comsyshackathon2027.vercel.app",
+  siteUrl: "https://comsys-hackathon-2027.vercel.app",
   socialLinks: [
     {
       platform: "website",
@@ -215,12 +216,12 @@ export const eventMeta: EventMeta = {
     },
     {
       platform: "website",
-      label: "COMSYS Conference Portal",
+      label: "COMSYS Conference",
       href: "https://comsysconf.org",
     },
     {
       platform: "email",
-      label: "Email COMSYS Trust",
+      label: "comsyseducationaltrust@gmail.com",
       href: "mailto:comsyseducationaltrust@gmail.com",
     },
   ],
@@ -230,367 +231,381 @@ export const eventMeta: EventMeta = {
 /* 2. FEATURE FLAGS                                                           */
 /* -------------------------------------------------------------------------- */
 export const featureFlags: FeatureFlags = {
-  showLiveCountdown: false, // Set `true` once `eventMeta.targetDateISO` is set
-  tracksRevealed: false, // Set `true` once official datasets & Track 02 are released
-  prizesRevealed: false, // Set `true` when prize pool amounts are finalized
-  sponsorsRevealed: false, // Set `true` after adding confirmed sponsors
-  juryRevealed: false, // Set `true` once 2027 problem-setters, mentors & judges are confirmed
+  showLiveCountdown: false,
+  tracksRevealed: false,
+  prizesRevealed: false,
+  sponsorsRevealed: false,
+  juryRevealed: false,
 };
 
 /* -------------------------------------------------------------------------- */
-/* 3. SNAPSHOT METRICS (Grounded in verified COMSYS Trust history)            */
-/* -------------------------------------------------------------------------- */
-export const stats: StatItem[] = [
-  {
-    id: "established",
-    value: "2022",
-    label: "Trust Established",
-    detail: "Registered non-profit educational trust in Kolkata, West Bengal",
-  },
-  {
-    id: "conferences",
-    value: "8th",
-    label: "COMSYS Conference",
-    detail: "2027 edition hosted at Alan Turing Institute & Oxford (UK)",
-  },
-  {
-    id: "tracks",
-    value: "02",
-    label: "Competition Tracks",
-    detail: "ML/DL Dehaze-to-Classify track + second track (TBA)",
-    isTentative: true,
-  },
-  {
-    id: "team-size",
-    value: "1–4",
-    label: "Team Size",
-    detail: "Student teams & interdisciplinary collaborations encouraged",
-    isTentative: true,
-  },
-];
-
-/* -------------------------------------------------------------------------- */
-/* 4. COMPETITION TRACKS (User-confirmed: Track 01 ML/DL Dehaze+Classify)     */
+/* 3. COMPETITION TRACKS                                                      */
 /* -------------------------------------------------------------------------- */
 export const tracks: TrackItem[] = [
   {
     id: "ml-dl-dehaze-classify",
-    code: "TRACK 01",
-    title: "ML / DL & Computer Vision",
-    subtitle: "Image Dehazing → Downstream Classification",
-    icon: "Eye",
-    statusBadge: "Confirmed Domain • Details TBA",
+    code: "Track 01",
+    title: "Image Dehazing & Classification",
+    subtitle: "Machine learning, deep learning, and computer vision",
+    statusNote: "Confirmed theme · Dataset and metrics pending release",
     isConfirmedFocus: true,
     shortDescription:
-      "A two-stage deep learning and computer vision pipeline challenge: participants first restore degraded, hazy input images via image dehazing, and then perform accurate image classification on the dehazed representations.",
-    keywords: [
-      "Image Dehazing",
-      "Image Classification",
-      "Deep Learning",
-      "Computer Vision",
-    ],
+      "A two-stage vision pipeline. Teams restore atmospheric haze from degraded input images, then classify what the restored image depicts.",
     pipeline: [
-      { step: "01", label: "Hazy Image Input" },
-      { step: "02", label: "Dehazing & Restoration" },
-      { step: "03", label: "Feature Extraction" },
-      { step: "04", label: "Classification & Scoring" },
+      {
+        step: "01",
+        label: "Hazy input",
+        detail: "Degraded RGB frames with low contrast and atmospheric scattering.",
+      },
+      {
+        step: "02",
+        label: "Image restoration",
+        detail: "Learned or physics-guided dehazing that recovers structural detail.",
+      },
+      {
+        step: "03",
+        label: "Feature extraction",
+        detail: "Representations built from the restored output for downstream tasks.",
+      },
+      {
+        step: "04",
+        label: "Classification & evaluation",
+        detail: "Label prediction scored alongside restoration quality and reproducibility.",
+      },
     ],
     problemStatementNote:
-      "Dataset specification, class taxonomy, evaluation metrics (e.g., restoration quality & classification accuracy/F1), and submission notebook guidelines will be released prior to Round 1.",
-    isLocked: true,
+      "Official dataset, class labels, baseline notebooks, and scoring weights (restoration fidelity and classification accuracy/F1) will be released before Round 1.",
   },
   {
     id: "track-02-tba",
-    code: "TRACK 02",
-    title: "Track II — To Be Announced",
-    subtitle: "Second Competition Track Under Finalization",
-    icon: "HelpCircle",
-    statusBadge: "Track TBA",
+    code: "Track 02",
+    title: "Second Track",
+    subtitle: "Independent theme · Awaiting confirmation",
+    statusNote: "Under committee review",
     isConfirmedFocus: false,
     shortDescription:
-      "The theme, problem statement, and deliverables for the second track of COMSYS Hackathon 2027 are currently under committee review. This page will update automatically as soon as the track is officially finalized.",
-    keywords: ["Coming Soon", "Committee Review", "Official Brief TBA"],
+      "A standalone competition track with its own problem statement, deliverables, and review panel. Full details publish once approved by the organizing committee.",
+    pipeline: [
+      {
+        step: "01",
+        label: "Scope & theme",
+        detail: "Independent topic currently being finalized by the committee.",
+      },
+      {
+        step: "02",
+        label: "Official brief & resources",
+        detail: "Problem statement, rules, and required resources published at launch.",
+      },
+      {
+        step: "03",
+        label: "Submission & review",
+        detail: "Evaluated by the track jury under published criteria and deadlines.",
+      },
+      {
+        step: "04",
+        label: "Awards & certificates",
+        detail: "Dedicated track citations and COMSYS Educational Trust certificates.",
+      },
+    ],
     problemStatementNote:
-      "Register for launch alerts to receive the official Track 02 announcement, rules, and resource kit the moment they are published.",
-    isLocked: true,
+      "Join launch alerts to receive the Track 02 brief and submission guidelines as soon as they are announced.",
   },
 ];
 
 /* -------------------------------------------------------------------------- */
-/* 5. PAST COMSYS HACKATHON EDITIONS (Verified from comsystrust.org)          */
+/* 4. ELIGIBILITY & PARTICIPATION SNAPSHOT                                    */
 /* -------------------------------------------------------------------------- */
-export const pastEditions: PastEdition[] = [
+export const eligibilityFacts: EligibilityFact[] = [
   {
-    edition: "COMSYS Hackathon-1",
-    year: "2023",
-    association: "COMSYS-2023 · CodeClub JU",
-    venue: "IIT Mandi, Himachal Pradesh",
-    stats: "682 Registrations · 360+ Teams",
-    summary:
-      "Round 1 featured tweet classification (NLP/LLM) and footballer market value regression. Round 2 challenged finalists on atmospheric CO₂ prediction from climate data.",
-    sourceUrl: "https://comsystrust.org/hackathon-1/",
+    label: "Status",
+    value: "Pre-launch",
+    note: "Registration opens once official dates and portals are finalized.",
   },
   {
-    edition: "COMSYS Hackathon-2",
-    year: "2023",
-    association: "ICDEC-2023 · CodeClub JU",
-    venue: "Mizoram University, Aizawl",
-    stats: "217 Teams · 2 Rounds",
-    summary:
-      "Two-round applied ML competition progressing from Feature Selection in Round 1 to a Speech Recognition challenge in Round 2.",
-    sourceUrl: "https://comsystrust.org/hackathon-2/",
+    label: "Team size",
+    value: "1–4 members",
+    note: "Tentative. Inter-college teams are expected to be permitted.",
   },
   {
-    edition: "COMSYS Hackathon-3",
-    year: "2024",
-    association: "Foundation Day · CodeClub JU",
-    venue: "Kolkata, West Bengal (Offline)",
-    stats: "11 Feb 2024 · 2 Rounds",
-    summary:
-      "Hosted offline for COMSYS Educational Trust Foundation Day, combining machine learning pipelines with web and mobile application development.",
-    sourceUrl: "https://comsystrust.org/hackathon-3/",
+    label: "Eligibility",
+    value: "Students & researchers",
+    note: "Undergraduate, postgraduate, and doctoral students (confirmed at launch).",
   },
   {
-    edition: "COMSYS Hackathon-4",
-    year: "2024",
-    association: "COMSYS Series · Springer LNNS",
-    venue: "Online / Hybrid",
-    stats: "Multimodal ML · Published",
-    summary:
-      "Themed 'Igniting Minds Through Frames and Waves', focusing on multimodal signal and vision challenges with proceedings in Springer LNNS.",
-    sourceUrl: "https://comsysconf.org",
-  },
-  {
-    edition: "COMSYS Hackathon-5",
-    year: "2025",
-    association: "COMSYS 2025 Series",
-    venue: "Mid-2025 (May–July)",
-    stats: "FACECOM · Robust Vision",
-    summary:
-      "Robust face intelligence under adverse conditions — face recognition and gender classification across fog, rain, blur, low-light, and overexposed inputs.",
-    sourceUrl: "https://comsysconf.org",
-  },
-  {
-    edition: "COMSYS Hackathon-6",
-    year: "2025",
-    association: "ICDEC-2025",
-    venue: "Late 2025 (Winners Dec 2025)",
-    stats: "VoiceHack · SoundSniff",
-    summary:
-      "'VoiceHack: Hack the Fake, Save the Real' — audio deepfake detection, gender-aware authenticity verification, and speaker attribution benchmarks.",
-    sourceUrl: "https://icdec.org",
+    label: "Submission",
+    value: "Code + report",
+    note: "Reproducible scripts or notebooks, predictions, and a short technical brief.",
   },
 ];
 
 /* -------------------------------------------------------------------------- */
-/* 6. MULTI-STAGE TIMELINE                                                    */
+/* 5. TIMELINE                                                                */
 /* -------------------------------------------------------------------------- */
+export const timelineStatusNote =
+  "Schedule dates and competition mode are not yet announced. The sequence below reflects the standard five-stage COMSYS format.";
+
 export const timeline: TimelinePhase[] = [
   {
-    phase: "Phase 01",
-    title: "Registration Opens",
-    dateLabel: "TBA • 2027",
+    phase: "01",
+    title: "Registration opens",
     description:
-      "Form your team, select your preferred track, and submit your official entry once the registration portal (Unstop / official form) goes live.",
-    deliverable: "Team registration & track choice",
-    status: "upcoming",
+      "Form a team, choose a track, and submit your entry through the official registration portal once live.",
+    deliverable: "Team entry and track selection",
   },
   {
-    phase: "Phase 02",
-    title: "Problem Statements & Dataset Release",
-    dateLabel: "TBA • 2027",
+    phase: "02",
+    title: "Track briefs release",
     description:
-      "Official release of the Track 01 ML/DL dehaze-and-classify dataset and evaluation protocol, alongside the confirmed Track 02 brief.",
-    deliverable: "Dataset access & baseline guidelines",
-    status: "upcoming",
+      "Official problem statements, required resources, and evaluation guidelines publish for each track prior to Round 1.",
+    deliverable: "Track briefs and guidelines",
   },
   {
-    phase: "Phase 03",
-    title: "Round 1 — Solution Submission",
-    dateLabel: "TBA • 2027",
+    phase: "03",
+    title: "Round 1 submission",
     description:
-      "Teams submit reproducible code/notebooks, prediction outputs, and a concise methodology report detailing architecture and experiments.",
-    deliverable: "Code repo, predictions & report",
-    status: "upcoming",
+      "Submit reproducible code or notebooks, test predictions, and a concise report covering architecture and experiments.",
+    deliverable: "Repository, predictions, and report",
   },
   {
-    phase: "Phase 04",
-    title: "Shortlisting & Final Evaluation",
-    dateLabel: "TBA • 2027",
+    phase: "04",
+    title: "Shortlisting & jury review",
     description:
-      "Top-performing teams advance to present their technical approach, ablation insights, and live demonstration before the faculty and industry jury.",
-    deliverable: "Live presentation & technical Q&A",
-    status: "upcoming",
+      "Shortlisted teams present their methodology, ablation analysis, and live demonstration to faculty and industry reviewers.",
+    deliverable: "Live presentation and technical Q&A",
   },
   {
-    phase: "Phase 05",
-    title: "Results & Valedictory Ceremony",
-    dateLabel: "TBA • 2027",
+    phase: "05",
+    title: "Results & valedictory",
     description:
-      "Announcement of winning teams, awards, and official COMSYS Educational Trust certificates across both tracks.",
-    deliverable: "Awards, honors & certificates",
-    status: "upcoming",
+      "Announcement of winning teams, awards, and certificates issued under COMSYS Educational Trust.",
+    deliverable: "Awards and certificates",
   },
 ];
 
 /* -------------------------------------------------------------------------- */
-/* 7. PRIZES & PERKS                                                          */
-/* -------------------------------------------------------------------------- */
-export const prizes: PrizeTier[] = [
-  {
-    id: "winner",
-    rank: 1,
-    label: "1st Place • Winner",
-    title: "Champion Team",
-    amount: "TBA",
-    highlight: true,
-    perks: [
-      "Cash prize & winner citation (details TBA)",
-      "Official COMSYS Certificate of Excellence",
-      "Recognition on COMSYS Trust portals",
-    ],
-  },
-  {
-    id: "first-runner-up",
-    rank: 2,
-    label: "2nd Place • Runner-Up",
-    title: "First Runner-Up",
-    amount: "TBA",
-    perks: [
-      "Cash prize & runner-up citation (details TBA)",
-      "Official COMSYS Merit Certificate",
-      "Showcase highlight among finalists",
-    ],
-  },
-  {
-    id: "second-runner-up",
-    rank: 3,
-    label: "3rd Place • Runner-Up",
-    title: "Second Runner-Up",
-    amount: "TBA",
-    perks: [
-      "Cash prize & finalist citation (details TBA)",
-      "Official COMSYS Merit Certificate",
-      "Archive listing under 2027 edition",
-    ],
-  },
-];
-
-export const specialAwards: PerkItem[] = [
-  {
-    title: "Track-Wise Recognition",
-    description:
-      "Dedicated honors for standout performance in the Track 01 ML/DL Dehaze-to-Classify challenge and Track 02.",
-  },
-  {
-    title: "Verified Certificates",
-    description:
-      "Participation and Merit certificates issued under the COMSYS Educational Trust banner for eligible submissions.",
-  },
-  {
-    title: "Academic & Jury Feedback",
-    description:
-      "Constructive evaluation from faculty researchers and domain practitioners during the finalist presentation round.",
-  },
-  {
-    title: "Research Visibility",
-    description:
-      "Opportunity to showcase strong technical pipelines within the wider COMSYS computing and academic community.",
-  },
-];
-
-/* -------------------------------------------------------------------------- */
-/* 8. RULES, ELIGIBILITY & JUDGING CRITERIA                                   */
+/* 6. RULES, ELIGIBILITY & EVALUATION                                         */
 /* -------------------------------------------------------------------------- */
 export const rulesAndEligibility: RuleCategory[] = [
   {
-    title: "Eligibility & Team Formation",
+    title: "Eligibility & teams",
     points: [
-      "Open to undergraduate, postgraduate, and research students (final eligibility rules confirmed at launch).",
-      "Tentative team size is 1–4 members. Inter-college teams are welcome subject to official guidelines.",
-      "Each participant may register in only one team per track.",
+      "Open to undergraduate, postgraduate, and research students. Final rules publish at launch.",
+      "Tentative team size is 1–4 members. Inter-college collaboration is welcome subject to the final rulebook.",
+      "Each participant may join only one team per track.",
     ],
   },
   {
-    title: "Reproducibility & Academic Integrity",
+    title: "Reproducibility & integrity",
     points: [
-      "All ML/DL pipelines must be reproducible — include training/inference scripts, environment specs, and random seeds.",
-      "Pretrained backbones and open-source libraries are permitted unless restricted by the official Track 01 rulebook, and must be clearly cited.",
-      "Plagiarism, label leakage, or falsified metrics will result in immediate disqualification.",
+      "Pipelines must be reproducible: include training and inference code, environment details, and random seeds.",
+      "Pretrained backbones and open-source libraries are permitted when allowed by the Track 01 brief and cited explicitly.",
+      "Plagiarism, data leakage, or falsified scores result in immediate disqualification.",
     ],
   },
   {
-    title: "Submission Standards",
+    title: "Submissions",
     points: [
-      "Submissions must follow the published output format (code repository, notebook/demo, and concise methodology brief).",
-      "For Track 01, both dehazing quality and downstream classification performance are part of the evaluation narrative.",
-      "Final submissions must be uploaded prior to the official deadline; late edits are not accepted.",
+      "Follow the published output format: repository, runnable notebook or demo, and concise methodology report.",
+      "For Track 01, both restoration quality and downstream classification performance inform final review.",
+      "Submissions close at the official deadline; late edits are not accepted.",
     ],
   },
   {
-    title: "Code of Conduct",
+    title: "Conduct",
     points: [
-      "Maintain professional, inclusive, and respectful conduct toward fellow participants, mentors, and judges.",
-      "Teams retain authorship credit for their original code and reports.",
-      "All shortlisting and award decisions by the COMSYS evaluation committee are final.",
+      "Maintain respectful, inclusive conduct toward participants, mentors, and judges.",
+      "Teams retain authorship credit for their original code and written work.",
+      "Shortlisting and award decisions by the evaluation committee are final.",
     ],
   },
 ];
 
 export const judgingCriteria: JudgingCriterion[] = [
   {
-    label: "Quantitative Performance",
-    weight: "35%",
+    label: "Quantitative performance",
+    weight: 35,
     description:
-      "Measured benchmark results on held-out evaluation sets (e.g., restoration fidelity & classification accuracy/F1 for Track 01).",
+      "Held-out benchmark scores across restoration fidelity and classification accuracy or F1.",
   },
   {
-    label: "Methodology & Technical Rigor",
-    weight: "30%",
+    label: "Methodology & rigor",
+    weight: 30,
     description:
-      "Soundness of the end-to-end architecture, preprocessing/augmentation choices, ablation analysis, and generalization.",
+      "Sound architecture design, augmentation choices, ablation evidence, and generalization.",
   },
   {
-    label: "Reproducibility & Code Quality",
-    weight: "20%",
+    label: "Reproducibility & code",
+    weight: 20,
     description:
-      "Clean repository structure, clear documentation, deterministic scripts, and ability to run inference cleanly.",
+      "Clean repository layout, clear setup instructions, and deterministic inference scripts.",
   },
   {
-    label: "Presentation & Clarity",
-    weight: "15%",
+    label: "Presentation & clarity",
+    weight: 15,
     description:
-      "Quality of technical write-up, visual error analysis, and precision during jury Q&A.",
+      "Written technical brief, error analysis, and precision during jury questions.",
+  },
+];
+
+/* -------------------------------------------------------------------------- */
+/* 7. PRIZES & RECOGNITION                                                    */
+/* -------------------------------------------------------------------------- */
+export const prizes: PrizeTier[] = [
+  {
+    id: "winner",
+    rank: 1,
+    label: "First place",
+    title: "Winner",
+    amount: null, // EDIT HERE: e.g. "₹50,000" and flip `featureFlags.prizesRevealed`
+    citation: "Certificate of Excellence and archive listing under COMSYS Educational Trust.",
+  },
+  {
+    id: "first-runner-up",
+    rank: 2,
+    label: "Second place",
+    title: "First runner-up",
+    amount: null,
+    citation: "Certificate of Merit and finalist showcase recognition.",
+  },
+  {
+    id: "second-runner-up",
+    rank: 3,
+    label: "Third place",
+    title: "Second runner-up",
+    amount: null,
+    citation: "Certificate of Merit and 2027 edition archive listing.",
+  },
+];
+
+export const recognitionItems: RecognitionItem[] = [
+  {
+    title: "Track-level honors",
+    description:
+      "Distinct recognition for leading teams in Track 01 (Dehazing & Classification) and Track 02.",
+  },
+  {
+    title: "Verified certificates",
+    description:
+      "Participation and merit certificates issued under COMSYS Educational Trust for eligible submissions.",
+  },
+  {
+    title: "Faculty & jury feedback",
+    description:
+      "Direct technical critique from academic researchers and practitioners during final presentations.",
+  },
+  {
+    title: "Archive record",
+    description:
+      "Winning teams and project summaries documented in the COMSYS hackathon archive.",
+  },
+];
+
+/* -------------------------------------------------------------------------- */
+/* 8. PAST EDITIONS (Verified 2023–2025)                                      */
+/* -------------------------------------------------------------------------- */
+export const pastEditions: PastEdition[] = [
+  {
+    edition: "COMSYS Hackathon-1",
+    number: "01",
+    year: "2023",
+    association: "COMSYS-2023 · CodeClub JU",
+    venue: "IIT Mandi, Himachal Pradesh",
+    stats: "682 registrations · 360+ teams",
+    summary:
+      "Tweet classification and footballer market-value regression in Round 1, followed by atmospheric CO₂ prediction in Round 2.",
+    sourceUrl: "https://comsystrust.org/hackathon-1/",
+    sourceLabel: "Archive page",
+    isDirectArchive: true,
+  },
+  {
+    edition: "COMSYS Hackathon-2",
+    number: "02",
+    year: "2023",
+    association: "ICDEC-2023 · CodeClub JU",
+    venue: "Mizoram University, Aizawl",
+    stats: "217 teams · 2 rounds",
+    summary:
+      "Two-round applied machine learning sequence covering feature selection and speech recognition.",
+    sourceUrl: "https://comsystrust.org/hackathon-2/",
+    sourceLabel: "Archive page",
+    isDirectArchive: true,
+  },
+  {
+    edition: "COMSYS Hackathon-3",
+    number: "03",
+    year: "2024",
+    association: "Foundation Day · CodeClub JU",
+    venue: "Kolkata, West Bengal (offline)",
+    stats: "11 Feb 2024 · 2 rounds",
+    summary:
+      "Foundation Day edition combining machine learning pipelines with web and mobile application engineering.",
+    sourceUrl: "https://comsystrust.org/hackathon-3/",
+    sourceLabel: "Archive page",
+    isDirectArchive: true,
+  },
+  {
+    edition: "COMSYS Hackathon-4",
+    number: "04",
+    year: "2024",
+    association: "COMSYS Series · Springer LNNS",
+    venue: "Online / Hybrid",
+    stats: "Multimodal ML",
+    summary:
+      "“Igniting Minds Through Frames and Waves” — multimodal signal and vision problems with proceedings in Springer LNNS.",
+    sourceUrl: "https://comsysconf.org",
+    sourceLabel: "Conference portal",
+    isDirectArchive: false,
+  },
+  {
+    edition: "COMSYS Hackathon-5",
+    number: "05",
+    year: "2025",
+    association: "COMSYS 2025 Series",
+    venue: "May–July 2025",
+    stats: "FACECOM · Adverse vision",
+    summary:
+      "Face recognition and gender classification under fog, rain, blur, low-light, and overexposed conditions.",
+    sourceUrl: "https://comsysconf.org",
+    sourceLabel: "Conference portal",
+    isDirectArchive: false,
+  },
+  {
+    edition: "COMSYS Hackathon-6",
+    number: "06",
+    year: "2025",
+    association: "ICDEC-2025",
+    venue: "Late 2025 (winners Dec 2025)",
+    stats: "VoiceHack · SoundSniff",
+    summary:
+      "Audio deepfake detection, authenticity verification, and speaker attribution benchmarks.",
+    sourceUrl: "https://icdec.org",
+    sourceLabel: "ICDEC portal",
+    isDirectArchive: false,
   },
 ];
 
 /* -------------------------------------------------------------------------- */
 /* 9. SPONSORS & PARTNERS                                                     */
 /* -------------------------------------------------------------------------- */
-export const sponsorTiers = [
+export const sponsorOpportunities = [
   {
-    tier: "Title & Industry Sponsors",
-    description:
-      "Flagship association with COMSYS Hackathon 2027, keynote visibility, and support for prize pools and compute credits.",
+    title: "Industry sponsors",
+    description: "Support prize pools, compute credits, and finalist sessions.",
   },
   {
-    tier: "Track & Technology Partners",
-    description:
-      "Support Track 01 (ML/DL & Computer Vision) or Track 02 with GPU resources, benchmark datasets, or technical mentorship.",
+    title: "Compute & track partners",
+    description: "Provide GPU resources, benchmark tooling, or technical mentorship for Track 01 or Track 02.",
   },
   {
-    tier: "Academic & Student Chapters",
-    description:
-      "University clubs, research labs, and developer communities collaborating on outreach and problem-setting.",
+    title: "Academic chapters",
+    description: "University labs and student societies collaborating on outreach.",
   },
 ];
 
-export const sponsors: SponsorItem[] = [
-  // Add confirmed sponsors here and set `featureFlags.sponsorsRevealed` to `true`.
-];
+export const sponsors: SponsorItem[] = [];
 
 /* -------------------------------------------------------------------------- */
-/* 10. TRUST LEADERSHIP (Verified from comsystrust.org) & 2027 JURY           */
+/* 10. TRUST LEADERSHIP (Verified from comsystrust.org)                       */
 /* -------------------------------------------------------------------------- */
 export const trustLeadership: TrustMember[] = [
   {
@@ -598,96 +613,151 @@ export const trustLeadership: TrustMember[] = [
     role: "President",
     affiliation: "COMSYS Educational Trust",
     profileUrl: "https://comsystrust.org/prof-debotosh-bhattacharjee/",
+    profileLabel: "Official profile",
   },
   {
     name: "Prof. Ram Sarkar",
     role: "Secretary",
     affiliation: "COMSYS Educational Trust",
+    profileUrl:
+      "https://www.linkedin.com/search/results/people/?keywords=Ram%20Sarkar%20Jadavpur%20University",
+    profileLabel: "LinkedIn",
   },
   {
     name: "Prof. Dipak Kumar Kole",
     role: "Treasurer",
     affiliation: "COMSYS Educational Trust",
     profileUrl: "https://comsystrust.org/prof-dipak-kumar-kole/",
+    profileLabel: "Official profile",
   },
   {
     name: "Dr. Mita Nasipuri",
     role: "Trustee",
     affiliation: "COMSYS Educational Trust",
     profileUrl: "https://comsystrust.org/dr-mita-nasipuri/",
+    profileLabel: "Official profile",
   },
   {
     name: "Prof. Subhadip Basu",
     role: "Trustee",
     affiliation: "COMSYS Educational Trust",
+    profileUrl: "https://www.linkedin.com/in/subhadipbasu",
+    profileLabel: "LinkedIn profile",
   },
   {
     name: "Prof. Nibaran Das",
     role: "Trustee",
     affiliation: "COMSYS Educational Trust",
     profileUrl: "https://comsystrust.org/prof-nibaran-das/",
+    profileLabel: "Official profile",
   },
   {
     name: "Dr. Swagata Mandal",
     role: "Trustee",
     affiliation: "COMSYS Educational Trust",
     profileUrl: "https://comsystrust.org/dr-swagata-mandal/",
+    profileLabel: "Official profile",
   },
 ];
 
-export const teamMembers: TeamMember[] = [
-  // Add confirmed 2027 hackathon problem-setters, mentors & judges here,
-  // then flip `featureFlags.juryRevealed` to `true`.
-];
+export const teamMembers: TeamMember[] = [];
 
 /* -------------------------------------------------------------------------- */
 /* 11. FREQUENTLY ASKED QUESTIONS                                             */
 /* -------------------------------------------------------------------------- */
 export const faqs: FAQItem[] = [
   {
-    question: "What is the confirmed ML/DL track about?",
+    question: "What is Track 01 about?",
     answer:
-      "Track 01 is an ML/DL and Computer Vision challenge centered on a two-stage dehaze-to-classify pipeline: teams first remove haze/degradation from input images and then classify the restored images accurately. Exact datasets, class labels, and evaluation metrics will be published when Round 1 opens.",
+      "Track 01 is an ML/DL and computer vision challenge centered on a two-stage pipeline: remove atmospheric haze from degraded input images, then classify the restored images accurately. Official datasets, class labels, and metrics release before Round 1.",
   },
   {
-    question: "What will Track 02 be?",
+    question: "What will Track 02 cover?",
     answer:
-      "The second track is not finalized yet and is intentionally marked TBA so we only publish verified details. Subscribe via “Get Notified” to receive an alert as soon as the committee announces Track 02.",
+      "Track 02 is awaiting confirmation from the organizing committee. It is intentionally left unannounced here until official details are approved.",
   },
   {
-    question: "When will official dates, venue, and registration links be published?",
+    question: "When will dates, venue, and registration open?",
     answer:
-      "Dates, mode (Online / Hybrid), venue, and registration links (Unstop / official form) are currently TBA for the 2027 edition. Keep an eye on this site, comsystrust.org, and comsysconf.org for official announcements.",
+      "Dates, venue, format (online or hybrid), and registration links have not yet been announced. Updates will appear here and on comsystrust.org and comsysconf.org.",
   },
   {
-    question: "How is COMSYS Hackathon 2027 related to the COMSYS Trust & Conference?",
+    question: "Are the Howrah Bridge photos part of the dataset?",
     answer:
-      "COMSYS Educational Trust (Kolkata, est. 2022) runs the international COMSYS and ICDEC conference series and previously organized COMSYS Hackathon-1 (IIT Mandi, 2023), Hackathon-2 (ICDEC-2023, Mizoram University), and Hackathon-3 (Foundation Day, 2024).",
+      "No. The photographs on this page are Wikimedia Commons images used solely to illustrate atmospheric haze and downstream scene classification. They are not official dataset images, and the Kolkata taxi example does not represent an official class.",
   },
   {
     question: "What is the expected team size?",
     answer:
-      "The tentative team size is 1–4 members per team. Final rules regarding solo participation and inter-college teams will be confirmed alongside registration.",
+      "The tentative team size is 1–4 members. Final rules on solo entries and inter-college teams will be confirmed alongside registration.",
   },
   {
     question: "Is there a registration fee?",
     answer:
-      "Registration terms and fee details (if any) will be announced together with the official registration portal. COMSYS Educational Trust aims to keep student competitions accessible.",
+      "Fee terms, if any, will be published together with the registration portal.",
   },
   {
-    question: "Can we use pretrained models for the dehazing and classification task?",
+    question: "Can teams use pretrained models?",
     answer:
-      "Generally yes, provided the exact rules published with the Track 01 dataset allow them and all pretrained checkpoints, libraries, and external data (if allowed) are disclosed clearly. Final constraints will be detailed in the Track 01 rulebook.",
+      "Pretrained backbones and open-source libraries are generally allowed if permitted by the published Track 01 rulebook and cited clearly in your report.",
   },
   {
     question: "Will participants receive certificates?",
     answer:
-      "Yes. Eligible participants who submit valid, original solutions receive verified Participation Certificates, while top finishers receive Merit / Excellence certificates from COMSYS Educational Trust.",
+      "Eligible participants who submit valid, original work receive participation certificates, and top teams receive merit or excellence certificates from COMSYS Educational Trust.",
   },
   {
-    question: "How can we contact the organizers or propose a sponsorship?",
+    question: "How can I reach the organizers or propose a sponsorship?",
     answer:
-      "You can email COMSYS Educational Trust directly at comsyseducationaltrust@gmail.com for participant inquiries, academic partnerships, or sponsorship opportunities.",
+      "Write to COMSYS Educational Trust at comsyseducationaltrust@gmail.com for participant inquiries, academic partnerships, or sponsorship proposals.",
+  },
+];
+
+/* -------------------------------------------------------------------------- */
+/* 12. PHOTOGRAPHY CREDITS & LICENCES (Wikimedia Commons)                     */
+/* -------------------------------------------------------------------------- */
+export const photoCredits: PhotoCredit[] = [
+  {
+    id: "river-view",
+    title: "Howrah Bridge at morning",
+    author: "sou raja",
+    originalUrl:
+      "https://commons.wikimedia.org/wiki/File:Howrah_Bridge_at_morning.jpg",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    modification:
+      "Resized, cropped on the right edge, converted to WebP, and paired with a CSS simulated atmospheric haze overlay.",
+  },
+  {
+    id: "golden-morning",
+    title: "Early morning on howrah bridge",
+    author: "Pradip paswan",
+    originalUrl:
+      "https://commons.wikimedia.org/wiki/File:Early_morning_on_howrah_bridge.jpg",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    modification:
+      "Resized, cropped to fit, converted to WebP, and paired with a CSS warm light-scattering haze overlay.",
+  },
+  {
+    id: "foggy-bridge",
+    title: "Howrah Bridge, Foggy",
+    author: "Dey.sandip",
+    originalUrl:
+      "https://commons.wikimedia.org/wiki/File:Howrah_Bridge,_Foggy.jpg",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    modification: "Resized, cropped to fit, and converted to WebP.",
+  },
+  {
+    id: "evening-taxi",
+    title: "Howrah Bridge Evening1",
+    author: "Pradip paswan",
+    originalUrl:
+      "https://commons.wikimedia.org/wiki/File:Howrah_Bridge_Evening1.jpg",
+    licence: "CC0 1.0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    modification: "Resized, cropped to fit, and converted to WebP.",
   },
 ];
 

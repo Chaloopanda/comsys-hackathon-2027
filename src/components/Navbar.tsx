@@ -1,208 +1,233 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ExternalLink, Menu, X } from "lucide-react";
-import { eventMeta, getPrimaryRegistrationUrl } from "@/config/hackathon";
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { getPrimaryRegistrationUrl } from "@/config/hackathon";
 import { Logo } from "./Logo";
 
 interface NavbarProps {
   onOpenNotify: () => void;
 }
 
-const navLinks = [
-  { label: "Tracks", href: "#tracks" },
-  { label: "About", href: "#about" },
-  { label: "Legacy", href: "#legacy" },
-  { label: "Timeline", href: "#timeline" },
-  { label: "Prizes", href: "#prizes" },
-  { label: "Sponsors", href: "#sponsors" },
-  { label: "FAQ", href: "#faq" },
+const NAV_ITEMS = [
+  { id: "tracks", label: "Challenges", href: "#tracks" },
+  { id: "timeline", label: "Timeline", href: "#timeline" },
+  { id: "guidelines", label: "Guidelines", href: "#guidelines" },
+  { id: "legacy", label: "Past Editions", href: "#legacy" },
+  { id: "faq", label: "FAQ", href: "#faq" },
 ];
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Navbar({ onOpenNotify }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string>("");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const firstDrawerLinkRef = useRef<HTMLAnchorElement | null>(null);
+
   const registrationUrl = getPrimaryRegistrationUrl();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 24);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    if (!mobileOpen) return;
+    const sectionIds = NAV_ITEMS.map((item) => item.id);
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (!elements.length || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.4, 0.7] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.setTimeout(() => firstDrawerLinkRef.current?.focus(), 60);
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        triggerRef.current?.focus();
+      }
     };
+
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [mobileOpen]);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    triggerRef.current?.focus();
+  };
 
   return (
-    <header className="sticky top-0 z-50 w-full">
-      {/* Crisp high-contrast trust utility bar */}
-      <div className="border-b border-white/10 bg-[#050507] text-[#C4C4CC]">
-        <div className="mx-auto flex h-8 max-w-7xl items-center justify-between gap-4 px-4 font-mono text-[11px] sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 truncate">
-            <span className="font-medium text-[#E0BE53]">{eventMeta.motto}</span>
-            <span className="hidden text-white/25 sm:inline">/</span>
+    <header
+      className={`sticky top-0 z-50 h-[60px] w-full transition-[background-color,border-color] duration-200 md:h-[64px] ${
+        scrolled
+          ? "border-b border-[#292929] bg-[#090909]/96"
+          : "border-b border-transparent bg-[#090909]"
+      }`}
+    >
+      <div className="editorial-shell flex h-full items-center justify-between gap-6">
+        <a
+          href="#top"
+          className="inline-flex min-h-[44px] items-center rounded-sm focus-visible:outline-offset-4"
+          aria-label="COMSYS Hackathon 2027 home"
+        >
+          <Logo />
+        </a>
+
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-7 lg:flex"
+        >
+          {NAV_ITEMS.map((item) => (
             <a
-              href={`mailto:${eventMeta.contactEmail}`}
-              className="hidden transition-colors hover:text-white sm:inline"
+              key={item.id}
+              href={item.href}
+              data-active={activeId === item.id}
+              className="nav-link text-[14px] font-medium"
             >
-              {eventMeta.contactEmail}
+              {item.label}
             </a>
-          </div>
-          <div className="flex shrink-0 items-center gap-4">
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          {registrationUrl ? (
             <a
-              href={eventMeta.organizerUrl}
+              href={registrationUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 transition-colors hover:text-[#E0BE53]"
+              className="group hidden h-9 items-center gap-1.5 rounded-[3px] bg-[#E8BD54] px-4 text-[13px] font-semibold text-[#090909] transition-colors duration-150 hover:bg-[#F2CB6B] sm:inline-flex"
             >
-              comsystrust.org
-              <ExternalLink className="h-3 w-3" strokeWidth={1.5} />
+              Register now
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
-            <a
-              href={eventMeta.conferenceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden items-center gap-1 transition-colors hover:text-[#E0BE53] sm:inline-flex"
+          ) : (
+            <button
+              type="button"
+              onClick={onOpenNotify}
+              className="group hidden h-9 cursor-pointer items-center gap-1.5 rounded-[3px] bg-[#E8BD54] px-4 text-[13px] font-semibold text-[#090909] transition-colors duration-150 hover:bg-[#F2CB6B] sm:inline-flex"
             >
-              comsysconf.org
-              <ExternalLink className="h-3 w-3" strokeWidth={1.5} />
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Main navigation */}
-      <div
-        className={`border-b transition-colors duration-200 ${
-          scrolled
-            ? "border-white/15 bg-[#09090B]/92 backdrop-blur-xl"
-            : "border-white/8 bg-[#09090B]/80 backdrop-blur-md"
-        }`}
-      >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <a
-            href="#top"
-            className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E0BE53]"
-            aria-label="COMSYS Hackathon 2027 Home"
-          >
-            <Logo />
-          </a>
-
-          <nav
-            className="hidden items-center gap-1 lg:flex"
-            aria-label="Primary navigation"
-          >
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="rounded-md px-3 py-2 text-sm font-medium text-[#C4C4CC] transition-colors hover:bg-white/[0.06] hover:text-[#FAFAFA]"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="hidden items-center lg:flex">
-            {registrationUrl ? (
-              <a
-                href={registrationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#E0BE53] px-4 text-sm font-bold text-[#09090B] transition-colors hover:bg-[#ECD073]"
-              >
-                Register
-                <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={onOpenNotify}
-                className="inline-flex h-9 cursor-pointer items-center rounded-md bg-[#E0BE53] px-4 text-sm font-bold text-[#09090B] transition-colors hover:bg-[#ECD073]"
-              >
-                Get Notified
-              </button>
-            )}
-          </div>
+              Notify me
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
+          )}
 
           <button
+            ref={triggerRef}
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-white/15 text-[#FAFAFA] hover:bg-white/10 lg:hidden"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open navigation menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[3px] border border-[#292929] text-[#F5F3EE] transition-colors hover:border-[#E8BD54] hover:text-[#E8BD54] lg:hidden"
           >
-            {mobileOpen ? (
-              <X className="h-5 w-5" strokeWidth={1.75} />
-            ) : (
-              <Menu className="h-5 w-5" strokeWidth={1.75} />
-            )}
+            <Menu className="h-5 w-5" strokeWidth={1.75} />
           </button>
         </div>
-
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18, ease: EASE }}
-              className="border-t border-white/10 bg-[#09090B] lg:hidden"
-            >
-              <nav
-                className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6"
-                aria-label="Mobile navigation"
-              >
-                {navLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex h-11 items-center rounded-md px-3 text-sm font-medium text-[#FAFAFA] hover:bg-white/10"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-                <div className="mt-2 border-t border-white/10 pt-3">
-                  {registrationUrl ? (
-                    <a
-                      href={registrationUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setMobileOpen(false)}
-                      className="flex h-11 w-full items-center justify-center gap-2 rounded-md bg-[#E0BE53] px-4 text-sm font-bold text-[#09090B]"
-                    >
-                      Register
-                      <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileOpen(false);
-                        onOpenNotify();
-                      }}
-                      className="flex h-11 w-full cursor-pointer items-center justify-center rounded-md bg-[#E0BE53] px-4 text-sm font-bold text-[#09090B]"
-                    >
-                      Get Notified
-                    </button>
-                  )}
-                </div>
-              </nav>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
+
+      {/* Accessible mobile menu */}
+      {menuOpen && (
+        <div
+          id="mobile-nav-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation"
+          className="fixed inset-0 z-[70] flex flex-col bg-[#090909] lg:hidden"
+        >
+          <div className="editorial-shell flex h-[60px] shrink-0 items-center justify-between border-b border-[#292929]">
+            <Logo />
+            <button
+              type="button"
+              onClick={closeMenu}
+              aria-label="Close navigation menu"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[3px] border border-[#292929] text-[#F5F3EE] transition-colors hover:border-[#E8BD54] hover:text-[#E8BD54]"
+            >
+              <X className="h-5 w-5" strokeWidth={1.75} />
+            </button>
+          </div>
+
+          <nav
+            aria-label="Mobile navigation"
+            className="editorial-shell flex flex-1 flex-col justify-between py-8"
+          >
+            <ul className="divide-y divide-[#292929] border-t border-b border-[#292929]">
+              {NAV_ITEMS.map((item, idx) => (
+                <li key={item.id}>
+                  <a
+                    ref={idx === 0 ? firstDrawerLinkRef : undefined}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex min-h-[56px] items-center justify-between font-display text-[26px] font-medium tracking-[-0.02em] text-[#F5F3EE] transition-colors hover:text-[#E8BD54]"
+                  >
+                    {item.label}
+                    <span className="font-mono text-[12px] text-[#898989]">
+                      0{idx + 1}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div className="space-y-4 pt-6">
+              {registrationUrl ? (
+                <a
+                  href={registrationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[3px] bg-[#E8BD54] text-[15px] font-semibold text-[#090909]"
+                >
+                  Register now
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenNotify();
+                  }}
+                  className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[3px] bg-[#E8BD54] text-[15px] font-semibold text-[#090909]"
+                >
+                  Notify me
+                  <ArrowUpRight className="h-4 w-4" />
+                </button>
+              )}
+
+              <p className="text-[13px] text-[#898989]">
+                COMSYS Educational Trust · Kolkata
+              </p>
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
