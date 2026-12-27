@@ -1,270 +1,170 @@
 @import "tailwindcss";
 
-/*
- * COMSYS Hackathon 2027 — Pac-Man Arcade × Apple SF Pro (Dark COMSYS Edition)
- * - Imported skill: pacman (bergside/awesome-design-skills)
- * - Typography: Consistent native Apple Font stack across all UI
- *   (-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif)
- * - Palette: Deep Maze Black (#00060D / #011523), Maze Blue (#2A3FE5 / #0088CC),
- *   Pac-Man Trust Gold (#FFCC00 / #E0BE53), Soft Peach Ghost (#F4B9B0), Crisp White (#FAFAFA)
- */
-
 @theme inline {
-  --color-maze-black: #00060d;
+  --color-bg: #020a13;
   --color-navy: #011523;
-  --color-maze-blue: #2a3fe5;
+  --color-surface: rgba(255, 255, 255, 0.04);
+  --color-ink: #f5f7fa;
+  --color-ink-secondary: #a7b8c9;
+  --color-ink-muted: #768a9e;
   --color-comsys-blue: #0088cc;
-  --color-comsys-sky: #38bdf8;
-  --color-gold: #ffcc00;
-  --color-comsys-gold: #e0be53;
-  --color-peach: #f4b9b0;
-  --color-paper-ink: #fafafa;
-  --color-muted: #9eb8cc;
+  --color-sky: #38bdf8;
+  --color-gold: #e0be53;
 
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-    "SF Pro", "Helvetica Neue", system-ui, "Segoe UI", Arial, sans-serif;
+    "Helvetica Neue", system-ui, "Segoe UI", Arial, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-    "SF Pro Text", "SF Pro", "Helvetica Neue", system-ui, "Segoe UI", Arial,
-    sans-serif;
+    "SF Pro Text", "Helvetica Neue", system-ui, "Segoe UI", Arial, sans-serif;
   --font-mono: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-    "SF Pro", "Helvetica Neue", system-ui, "Segoe UI", Arial, sans-serif;
+    "Helvetica Neue", system-ui, "Segoe UI", Arial, sans-serif;
 }
 
 :root {
   color-scheme: dark;
-  --ease-arcade: cubic-bezier(0.22, 1, 0.36, 1);
-  --maze-blue: #2a3fe5;
-  --comsys-blue: #0088cc;
-  --pac-gold: #ffcc00;
-  --comsys-gold: #e0be53;
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #00060d;
+  background-color: #020a13;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-    "SF Pro Text", "SF Pro", "Helvetica Neue", system-ui, "Segoe UI", Arial,
-    sans-serif;
+    "SF Pro Text", "Helvetica Neue", system-ui, "Segoe UI", Arial, sans-serif;
 }
 
 body {
-  background-color: #00060d;
-  color: #fafafa;
+  background-color: #020a13;
+  color: #f5f7fa;
   overflow-x: hidden;
-  font-family: inherit;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Force Apple font consistency even inside utility classes */
 .font-display,
 .font-mono,
 .font-sans {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-    "SF Pro Text", "SF Pro", "Helvetica Neue", system-ui, "Segoe UI", Arial,
-    sans-serif;
+    "SF Pro Text", "Helvetica Neue", system-ui, "Segoe UI", Arial, sans-serif;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Pac-Man Arcade Maze × Liquid Glass Panels */
+/* Clean Apple-grade Liquid Glass */
 .liquid-glass {
-  position: relative;
-  background: linear-gradient(
-    145deg,
-    rgba(2, 22, 42, 0.72) 0%,
-    rgba(0, 10, 22, 0.7) 100%
-  );
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border: 2px dotted rgba(56, 189, 248, 0.42);
+  background: rgba(10, 22, 36, 0.58);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 0 0 1px rgba(42, 63, 229, 0.35),
-    0 18px 46px -22px rgba(0, 0, 0, 0.82);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 50px -24px rgba(0, 0, 0, 0.65);
 }
 
 .liquid-glass-riso {
-  position: relative;
-  background: linear-gradient(
-    145deg,
-    rgba(2, 24, 48, 0.78) 0%,
-    rgba(0, 10, 24, 0.76) 100%
-  );
-  backdrop-filter: blur(24px) saturate(185%);
-  -webkit-backdrop-filter: blur(24px) saturate(185%);
-  border: 2px solid #2a3fe5;
-  outline: 2px dotted rgba(255, 204, 0, 0.45);
-  outline-offset: -6px;
+  background: rgba(9, 21, 35, 0.62);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    6px 6px 0 rgba(42, 63, 229, 0.45),
-    0 24px 60px -24px rgba(0, 0, 0, 0.85);
-  transition:
-    transform 220ms var(--ease-arcade),
-    border-color 220ms var(--ease-arcade),
-    box-shadow 220ms var(--ease-arcade);
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 24px 64px -24px rgba(0, 0, 0, 0.72);
+  transition: border-color 220ms var(--ease-apple);
 }
 
 .liquid-glass-riso:hover {
-  transform: translate(-2px, -2px);
-  border-color: #ffcc00;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    8px 8px 0 rgba(42, 63, 229, 0.72),
-    0 28px 68px -22px rgba(42, 63, 229, 0.35);
+  border-color: rgba(224, 190, 83, 0.35);
 }
 
 .liquid-card {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(
-    150deg,
-    rgba(2, 22, 42, 0.68) 0%,
-    rgba(0, 8, 18, 0.66) 100%
-  );
-  backdrop-filter: blur(18px) saturate(170%);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  border: 2px dotted rgba(56, 189, 248, 0.38);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    4px 4px 0 rgba(42, 63, 229, 0.36);
+  background: rgba(255, 255, 255, 0.032);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition:
-    transform 200ms var(--ease-arcade),
-    border-color 200ms var(--ease-arcade),
-    box-shadow 200ms var(--ease-arcade);
+    background-color 200ms var(--ease-apple),
+    border-color 200ms var(--ease-apple),
+    transform 200ms var(--ease-apple);
 }
 
 .liquid-card:hover {
-  transform: translate(-2px, -2px);
-  border: 2px dotted #ffcc00;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    6px 6px 0 rgba(255, 204, 0, 0.38);
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
 }
 
-/* Specular sheen sweep on hover */
-.liquid-card::after {
-  content: "";
-  position: absolute;
-  inset: -40% -60%;
-  background: linear-gradient(
-    115deg,
-    transparent 42%,
-    rgba(255, 255, 255, 0.06) 50%,
-    transparent 58%
-  );
-  transform: translateX(-60%);
-  transition: transform 680ms var(--ease-arcade);
-  pointer-events: none;
-}
-
-.liquid-card:hover::after {
-  transform: translateX(60%);
-}
-
-/* Pac-Man Gold Arcade CTA */
+/* Primary & Secondary Apple-style glass buttons */
 .btn-riso-gold {
-  background: #ffcc00;
-  color: #00060d;
-  font-weight: 700;
-  border: 2px solid #00060d;
-  box-shadow:
-    0 0 0 2px #ffcc00,
-    5px 5px 0 rgba(42, 63, 229, 0.9);
+  background: #e0be53;
+  color: #020a13;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
   transition:
-    transform 150ms var(--ease-arcade),
-    background-color 150ms var(--ease-arcade),
-    box-shadow 150ms var(--ease-arcade);
+    background-color 180ms var(--ease-apple),
+    transform 150ms var(--ease-apple);
 }
 
 .btn-riso-gold:hover {
-  background: #ffe055;
-  transform: translate(-2px, -2px);
-  box-shadow:
-    0 0 0 2px #ffe055,
-    7px 7px 0 rgba(56, 189, 248, 0.95);
+  background: #ecd073;
 }
 
 .btn-riso-gold:active {
-  transform: translate(2px, 2px);
-  box-shadow:
-    0 0 0 2px #ffcc00,
-    1px 1px 0 rgba(42, 63, 229, 0.9);
+  transform: scale(0.98);
 }
 
 .btn-liquid-glass {
-  background: rgba(2, 22, 42, 0.65);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  border: 2px dotted rgba(56, 189, 248, 0.55);
-  color: #fafafa;
-  box-shadow: 4px 4px 0 rgba(42, 63, 229, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f5f7fa;
   transition:
-    transform 150ms var(--ease-arcade),
-    border-color 150ms var(--ease-arcade),
-    color 150ms var(--ease-arcade),
-    box-shadow 150ms var(--ease-arcade);
+    background-color 180ms var(--ease-apple),
+    border-color 180ms var(--ease-apple),
+    transform 150ms var(--ease-apple);
 }
 
 .btn-liquid-glass:hover {
-  border-color: #ffcc00;
-  color: #ffcc00;
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0 rgba(255, 204, 0, 0.42);
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.26);
 }
 
-/* Crisp arcade blue offset shadow on main title */
-.riso-offset-title {
-  text-shadow:
-    4px 4px 0 rgba(42, 63, 229, 0.72),
-    -1px -1px 0 rgba(255, 204, 0, 0.14);
+.btn-liquid-glass:active {
+  transform: scale(0.98);
 }
 
-/* Subtle dot pellet track background */
-.pellet-grid {
-  background-image: radial-gradient(
-    rgba(255, 204, 0, 0.16) 1.4px,
-    transparent 1.4px
-  );
-  background-size: 28px 28px;
-}
-
-/* Pac-Man chomp animation */
-@keyframes pacman-chomp-top {
+/* Calm drifting ambient aurora */
+@keyframes aurora-a {
   0%,
   100% {
-    transform: rotate(-30deg);
+    transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: rotate(0deg);
+    transform: translate3d(6%, 8%, 0) scale(1.08);
   }
 }
 
-@keyframes pacman-chomp-bottom {
+@keyframes aurora-b {
   0%,
   100% {
-    transform: rotate(30deg);
+    transform: translate3d(0, 0, 0) scale(1.04);
   }
   50% {
-    transform: rotate(0deg);
+    transform: translate3d(-7%, -6%, 0) scale(0.94);
   }
 }
 
-.pacman-jaw-top {
-  transform-origin: 50% 50%;
-  animation: pacman-chomp-top 0.36s ease-in-out infinite;
+.aurora-blue {
+  animation: aurora-a 24s ease-in-out infinite;
 }
 
-.pacman-jaw-bottom {
-  transform-origin: 50% 50%;
-  animation: pacman-chomp-bottom 0.36s ease-in-out infinite;
+.aurora-gold {
+  animation: aurora-b 28s ease-in-out infinite;
 }
 
-/* Dotted marquee track */
-@keyframes pellet-marquee {
+@keyframes marquee-smooth {
   0% {
     transform: translateX(0);
   }
@@ -276,7 +176,7 @@ body {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: pellet-marquee 26s linear infinite;
+  animation: marquee-smooth 34s linear infinite;
 }
 
 .marquee-track:hover {
@@ -284,8 +184,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pacman-jaw-top,
-  .pacman-jaw-bottom,
+  .aurora-blue,
+  .aurora-gold,
   .marquee-track {
     animation: none;
   }
@@ -295,12 +195,12 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #00060d;
+  background: #020a13;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a3fe5;
+  background: rgba(255, 255, 255, 0.16);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ffcc00;
+  background: rgba(224, 190, 83, 0.55);
 }

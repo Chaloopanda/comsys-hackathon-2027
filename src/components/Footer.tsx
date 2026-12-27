@@ -107,7 +107,7 @@ export function Footer() {
         </div>
 
         <div
-          className="riso-offset-title mt-12 select-none font-display text-[12vw] font-bold leading-[0.85] tracking-[-0.05em] text-white/[0.06]"
+          className="mt-12 select-none text-[11vw] font-semibold leading-[0.85] tracking-[-0.04em] text-white/[0.04]"
           aria-hidden="true"
         >
           COMSYS &apos;27

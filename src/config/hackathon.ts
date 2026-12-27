@@ -323,32 +323,62 @@ export const pastEditions: PastEdition[] = [
   {
     edition: "COMSYS Hackathon-1",
     year: "2023",
-    association: "COMSYS-2023 • CodeClub JU",
+    association: "COMSYS-2023 · CodeClub JU",
     venue: "IIT Mandi, Himachal Pradesh",
-    stats: "682 Registrations • 360+ Teams",
+    stats: "682 Registrations · 360+ Teams",
     summary:
-      "Round 1 featured two distinct tracks — LLM/NLP tweet classification and football player market value regression. Round 2 challenged finalists offline on atmospheric CO₂ prediction from climate data.",
+      "Round 1 featured tweet classification (NLP/LLM) and footballer market value regression. Round 2 challenged finalists on atmospheric CO₂ prediction from climate data.",
     sourceUrl: "https://comsystrust.org/hackathon-1/",
   },
   {
     edition: "COMSYS Hackathon-2",
     year: "2023",
-    association: "ICDEC-2023 • CodeClub JU",
+    association: "ICDEC-2023 · CodeClub JU",
     venue: "Mizoram University, Aizawl",
-    stats: "217 Teams • 2 Contest Rounds",
+    stats: "217 Teams · 2 Rounds",
     summary:
-      "A two-round applied machine learning competition focusing first on Feature Selection and advancing qualifying teams into a Speech Recognition challenge.",
+      "Two-round applied ML competition progressing from Feature Selection in Round 1 to a Speech Recognition challenge in Round 2.",
     sourceUrl: "https://comsystrust.org/hackathon-2/",
   },
   {
     edition: "COMSYS Hackathon-3",
     year: "2024",
-    association: "Foundation Day • CodeClub JU",
+    association: "Foundation Day · CodeClub JU",
     venue: "Kolkata, West Bengal (Offline)",
-    stats: "11 Feb 2024 • 2 Rounds",
+    stats: "11 Feb 2024 · 2 Rounds",
     summary:
-      "Hosted offline to commemorate the COMSYS Educational Trust Foundation Day, celebrating the convergence of machine learning algorithms and web/app development.",
+      "Hosted offline for COMSYS Educational Trust Foundation Day, combining machine learning pipelines with web and mobile application development.",
     sourceUrl: "https://comsystrust.org/hackathon-3/",
+  },
+  {
+    edition: "COMSYS Hackathon-4",
+    year: "2024",
+    association: "COMSYS Series · Springer LNNS",
+    venue: "Online / Hybrid",
+    stats: "Multimodal ML · Published",
+    summary:
+      "Themed 'Igniting Minds Through Frames and Waves', focusing on multimodal signal and vision challenges with proceedings in Springer LNNS.",
+    sourceUrl: "https://comsysconf.org",
+  },
+  {
+    edition: "COMSYS Hackathon-5",
+    year: "2025",
+    association: "COMSYS 2025 Series",
+    venue: "Mid-2025 (May–July)",
+    stats: "FACECOM · Robust Vision",
+    summary:
+      "Robust face intelligence under adverse conditions — face recognition and gender classification across fog, rain, blur, low-light, and overexposed inputs.",
+    sourceUrl: "https://comsysconf.org",
+  },
+  {
+    edition: "COMSYS Hackathon-6",
+    year: "2025",
+    association: "ICDEC-2025",
+    venue: "Late 2025 (Winners Dec 2025)",
+    stats: "VoiceHack · SoundSniff",
+    summary:
+      "'VoiceHack: Hack the Fake, Save the Real' — audio deepfake detection, gender-aware authenticity verification, and speaker attribution benchmarks.",
+    sourceUrl: "https://icdec.org",
   },
 ];
 

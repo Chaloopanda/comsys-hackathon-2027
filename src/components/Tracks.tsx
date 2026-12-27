@@ -73,8 +73,7 @@ export function Tracks() {
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 px-6 py-4 sm:px-8">
             <div className="flex items-center gap-3.5">
               <span
-                className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFCC00] text-[#00060D]"
-                style={{ boxShadow: "3px 3px 0 rgba(42, 63, 229, 0.9)" }}
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E0BE53]/15 text-[#E0BE53] ring-1 ring-[#E0BE53]/30"
               >
                 <TrackOneIcon className="h-5 w-5" strokeWidth={2.2} />
               </span>
@@ -227,8 +226,7 @@ export function Tracks() {
                   aria-hidden="true"
                 >
                   <div
-                    className="absolute top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#00060D] bg-[#FFCC00] text-[#00060D]"
-                    style={{ boxShadow: "3px 3px 0 rgba(42, 63, 229, 0.95)" }}
+                    className="absolute top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#020A13]/85 text-[#F5F7FA] backdrop-blur-md shadow-lg"
                   >
                     <MoveHorizontal className="h-5 w-5" strokeWidth={2.2} />
                   </div>
@@ -331,30 +329,27 @@ export function Tracks() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45, delay: 0.08, ease: EASE }}
-          className="liquid-card mt-8 flex flex-col justify-between gap-6 rounded-3xl border-dashed border-[#38BDF8]/40 p-6 sm:p-8 lg:flex-row lg:items-center"
+          className="liquid-card mt-6 flex flex-col justify-between gap-6 rounded-2xl p-6 sm:p-8 lg:flex-row lg:items-center"
         >
           <div className="flex max-w-2xl items-start gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#38BDF8]/40 bg-[#0088CC]/20 text-[#38BDF8]">
-              <TrackTwoIcon className="h-6 w-6" strokeWidth={1.75} />
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-[#A7B8C9] ring-1 ring-white/10">
+              <TrackTwoIcon className="h-5 w-5" strokeWidth={1.75} />
             </span>
             <div>
-              <div className="font-mono text-xs font-bold text-[#38BDF8]">
-                {trackTwo.code} · Under Finalization
+              <div className="text-xs font-medium text-[#8DA2B5]">
+                {trackTwo.code} · Under finalization
               </div>
-              <h3 className="mt-1 font-display text-2xl font-bold text-[#F1F7FC]">
+              <h3 className="mt-1 text-xl font-semibold text-[#F5F7FA]">
                 {trackTwo.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#B6CADB]">
+              <p className="mt-2 text-sm leading-relaxed text-[#A7B8C9]">
                 {trackTwo.shortDescription}
               </p>
             </div>
           </div>
 
-          <div
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-[#E0BE53]/50 bg-[#E0BE53]/15 px-4 py-2.5 font-mono text-xs font-bold text-[#E0BE53]"
-            style={{ boxShadow: "3px 3px 0 rgba(0, 136, 204, 0.45)" }}
-          >
-            <Lock className="h-3.5 w-3.5" strokeWidth={2} />
+          <div className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] px-4 py-2 text-xs font-medium text-[#E0BE53]">
+            <Lock className="h-3.5 w-3.5" strokeWidth={1.75} />
             Official Brief TBA
           </div>
         </motion.article>

@@ -28,8 +28,8 @@ export function Navbar({ onOpenNotify }: NavbarProps) {
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 240,
-    damping: 32,
+    stiffness: 260,
+    damping: 34,
     restDelta: 0.001,
   });
 
@@ -44,92 +44,63 @@ export function Navbar({ onOpenNotify }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-50 w-full">
-      {/* Pac-Man pellet progress bar */}
-      <div className="relative h-1 w-full bg-[#011523]">
+      <div className="h-[2px] w-full bg-white/[0.04]">
         <motion.div
           style={{ scaleX }}
-          className="h-full origin-left bg-[#FFCC00]"
+          className="h-full origin-left bg-[#E0BE53]"
         />
       </div>
 
-      {/* Trust utility strip */}
-      <div className="border-b-2 border-dotted border-[#2A3FE5]/60 bg-[#00060D]/85 backdrop-blur-md">
-        <div className="mx-auto flex h-8 max-w-7xl items-center justify-between gap-4 px-4 text-xs text-[#9EB8CC] sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 truncate">
-            <span className="font-semibold text-[#FFCC00]">{eventMeta.motto}</span>
-            <span className="hidden text-white/25 sm:inline">•</span>
-            <a
-              href={`mailto:${eventMeta.contactEmail}`}
-              className="hidden transition-colors hover:text-[#FAFAFA] sm:inline"
-            >
-              {eventMeta.contactEmail}
-            </a>
-          </div>
-          <div className="flex shrink-0 items-center gap-4">
-            <a
-              href={eventMeta.organizerUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 transition-colors hover:text-[#FFCC00]"
-            >
-              comsystrust.org
-              <ExternalLink className="h-3 w-3" strokeWidth={1.75} />
-            </a>
-            <a
-              href={eventMeta.conferenceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden items-center gap-1 transition-colors hover:text-[#FFCC00] sm:inline-flex"
-            >
-              comsysconf.org
-              <ExternalLink className="h-3 w-3" strokeWidth={1.75} />
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Floating Arcade Glass Nav */}
-      <div className="mx-auto max-w-7xl px-4 pt-3 sm:px-6 lg:px-8">
-        <div className="liquid-glass flex h-16 items-center justify-between rounded-2xl px-4 sm:px-5">
+      <div className="mx-auto max-w-6xl px-4 pt-3 sm:px-6">
+        <div className="liquid-glass flex h-14 items-center justify-between rounded-2xl px-4 sm:px-5">
           <a
             href="#top"
-            className="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFCC00]"
+            className="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E0BE53]"
             aria-label="COMSYS Hackathon 2027 Home"
           >
             <Logo />
           </a>
 
           <nav
-            className="hidden items-center gap-1 lg:flex"
+            className="hidden items-center gap-0.5 lg:flex"
             aria-label="Primary navigation"
           >
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-[#C3DAE8] transition-colors hover:bg-[#2A3FE5]/25 hover:text-[#FFCC00]"
+                className="rounded-lg px-3 py-1.5 text-[13px] font-medium text-[#A7B8C9] transition-colors hover:bg-white/[0.07] hover:text-[#F5F7FA]"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <div className="hidden items-center lg:flex">
+          <div className="hidden items-center gap-3 lg:flex">
+            <a
+              href={eventMeta.organizerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[12px] text-[#8DA2B5] transition-colors hover:text-[#F5F7FA]"
+            >
+              Trust
+              <ExternalLink className="h-3 w-3" strokeWidth={1.5} />
+            </a>
             {registrationUrl ? (
               <a
                 href={registrationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-riso-gold inline-flex h-10 items-center gap-1.5 rounded-xl px-4 text-sm"
+                className="btn-riso-gold inline-flex h-8 items-center gap-1 rounded-full px-4 text-[13px]"
               >
                 Register
-                <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
               </a>
             ) : (
               <button
                 type="button"
                 onClick={onOpenNotify}
-                className="btn-riso-gold inline-flex h-10 cursor-pointer items-center rounded-xl px-4 text-sm"
+                className="btn-riso-gold inline-flex h-8 cursor-pointer items-center rounded-full px-4 text-[13px]"
               >
                 Get Notified
               </button>
@@ -139,14 +110,14 @@ export function Navbar({ onOpenNotify }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border-2 border-dotted border-[#38BDF8]/50 bg-[#011523]/70 text-[#FAFAFA] hover:border-[#FFCC00] lg:hidden"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-[#F5F7FA] lg:hidden"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
             {mobileOpen ? (
-              <X className="h-5 w-5" strokeWidth={1.75} />
+              <X className="h-4 w-4" strokeWidth={1.75} />
             ) : (
-              <Menu className="h-5 w-5" strokeWidth={1.75} />
+              <Menu className="h-4 w-4" strokeWidth={1.75} />
             )}
           </button>
         </div>
@@ -154,34 +125,34 @@ export function Navbar({ onOpenNotify }: NavbarProps) {
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -8, scale: 0.98 }}
+              initial={{ opacity: 0, y: -6, scale: 0.99 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -6, scale: 0.98 }}
-              transition={{ duration: 0.18, ease: EASE }}
-              className="liquid-glass mt-2 rounded-2xl p-4 lg:hidden"
+              exit={{ opacity: 0, y: -4, scale: 0.99 }}
+              transition={{ duration: 0.16, ease: EASE }}
+              className="liquid-glass mt-2 rounded-2xl p-3 lg:hidden"
             >
-              <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
+              <nav className="flex flex-col gap-0.5" aria-label="Mobile navigation">
                 {navLinks.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex h-11 items-center rounded-xl px-3 text-sm font-medium text-[#FAFAFA] hover:bg-[#2A3FE5]/25"
+                    className="flex h-10 items-center rounded-xl px-3 text-sm font-medium text-[#E5ECF2] hover:bg-white/[0.07]"
                   >
                     {link.label}
                   </a>
                 ))}
-                <div className="mt-2 border-t-2 border-dotted border-[#2A3FE5]/50 pt-3">
+                <div className="mt-2 border-t border-white/10 pt-2">
                   {registrationUrl ? (
                     <a
                       href={registrationUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMobileOpen(false)}
-                      className="btn-riso-gold flex h-11 w-full items-center justify-center gap-2 rounded-xl text-sm"
+                      className="btn-riso-gold flex h-10 w-full items-center justify-center gap-1.5 rounded-xl text-sm"
                     >
                       Register
-                      <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
+                      <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
                     </a>
                   ) : (
                     <button
@@ -190,7 +161,7 @@ export function Navbar({ onOpenNotify }: NavbarProps) {
                         setMobileOpen(false);
                         onOpenNotify();
                       }}
-                      className="btn-riso-gold flex h-11 w-full cursor-pointer items-center justify-center rounded-xl text-sm"
+                      className="btn-riso-gold flex h-10 w-full cursor-pointer items-center justify-center rounded-xl text-sm"
                     >
                       Get Notified
                     </button>

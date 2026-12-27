@@ -53,17 +53,9 @@ export function Prizes() {
                 transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE }}
                 className={`flex flex-col rounded-3xl p-7 sm:p-8 ${
                   isChampion
-                    ? "order-first border-2 border-[#00060D] bg-[#FFCC00] text-[#00060D] lg:order-none lg:-my-3"
-                    : "liquid-card text-[#FAFAFA]"
+                    ? "order-first border border-[#E0BE53]/50 bg-[#E0BE53] text-[#020A13] lg:order-none lg:-my-2"
+                    : "liquid-card text-[#F5F7FA]"
                 }`}
-                style={
-                  isChampion
-                    ? {
-                        boxShadow:
-                          "0 0 0 2px #FFCC00, 8px 8px 0 rgba(42, 63, 229, 0.9)",
-                      }
-                    : undefined
-                }
               >
                 <div className="flex items-center justify-between">
                   <Icon

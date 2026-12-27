@@ -80,17 +80,13 @@ export function Sponsors() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45, ease: EASE }}
-          className="mt-10 flex flex-col gap-6 rounded-3xl border-2 border-[#00060D] bg-[#FFCC00] p-8 text-[#00060D] lg:flex-row lg:items-center lg:justify-between lg:p-12"
-          style={{
-            boxShadow:
-              "0 0 0 2px #FFCC00, 9px 9px 0 rgba(42, 63, 229, 0.92)",
-          }}
+          className="liquid-glass mt-10 flex flex-col gap-6 rounded-3xl border-[#E0BE53]/30 p-8 text-[#F5F7FA] lg:flex-row lg:items-center lg:justify-between lg:p-10"
         >
           <div className="max-w-2xl">
             <h3 className="font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
               Sponsor COMSYS Hackathon 2027
             </h3>
-            <p className="mt-3 text-base font-medium leading-relaxed text-[#011523]/80">
+            <p className="mt-3 text-base leading-relaxed text-[#A7B8C9]">
               Support student research, provide GPU or cloud credits, or partner on
               the upcoming Track 02 announcement.
             </p>
@@ -99,9 +95,9 @@ export function Sponsors() {
           <div className="flex flex-wrap gap-3">
             <a
               href={sponsorMailto}
-              className="inline-flex h-12 items-center gap-2 rounded-xl bg-[#011523] px-6 text-sm font-bold text-[#F1F7FC] transition-colors hover:bg-[#042A45]"
+              className="btn-riso-gold inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm"
             >
-              <Mail className="h-4 w-4 text-[#E0BE53]" strokeWidth={2} />
+              <Mail className="h-4 w-4" strokeWidth={2} />
               Email the Trust
             </a>
             <a
@@ -113,7 +109,7 @@ export function Sponsors() {
               }
               target={eventMeta.sponsorProspectusUrl ? "_blank" : undefined}
               rel={eventMeta.sponsorProspectusUrl ? "noopener noreferrer" : undefined}
-              className="inline-flex h-12 items-center gap-2 rounded-xl border-2 border-[#011523] px-6 text-sm font-bold text-[#011523] transition-colors hover:bg-[#011523]/10"
+              className="btn-liquid-glass inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm font-medium"
             >
               {eventMeta.sponsorProspectusUrl ? "View Prospectus" : "Request Prospectus"}
               {eventMeta.sponsorProspectusUrl && (
