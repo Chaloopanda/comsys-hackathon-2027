@@ -80,10 +80,10 @@ export function Sponsors() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45, ease: EASE }}
-          className="mt-10 flex flex-col gap-6 rounded-3xl border border-white/40 bg-[#E0BE53] p-8 text-[#011523] lg:flex-row lg:items-center lg:justify-between lg:p-12"
+          className="mt-10 flex flex-col gap-6 rounded-3xl border-2 border-[#00060D] bg-[#FFCC00] p-8 text-[#00060D] lg:flex-row lg:items-center lg:justify-between lg:p-12"
           style={{
             boxShadow:
-              "inset 0 1px 0 rgba(255,255,255,0.6), 9px 9px 0 rgba(0, 136, 204, 0.9)",
+              "0 0 0 2px #FFCC00, 9px 9px 0 rgba(42, 63, 229, 0.92)",
           }}
         >
           <div className="max-w-2xl">

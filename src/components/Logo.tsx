@@ -17,35 +17,32 @@ export function Logo({ compact = false, className = "" }: LogoProps) {
         aria-hidden="true"
         className="shrink-0"
       >
-        {/* Two-color Riso offset registration mark */}
-        <path
-          d="M36 16L52 24.5V35.5C52 44.4 45.2 50.8 36 53C26.8 50.8 20 44.4 20 35.5V24.5L36 16Z"
-          fill="#0088CC"
-          opacity="0.9"
+        <rect width="64" height="64" rx="10" fill="#00060D" />
+        <rect
+          x="2.5"
+          y="2.5"
+          width="59"
+          height="59"
+          rx="8"
+          stroke="#2A3FE5"
+          strokeWidth="2.5"
+          strokeDasharray="4 4"
         />
+        {/* Animated Pac-Man eating a white pellet */}
         <path
-          d="M29 12L45 20.5V31.5C45 40.4 38.2 46.8 29 49C19.8 46.8 13 40.4 13 31.5V20.5L29 12Z"
-          fill="#E0BE53"
+          d="M29 32 L45 21 A18 18 0 1 0 45 43 Z"
+          fill="#FFCC00"
         />
-        <text
-          x="29"
-          y="38"
-          textAnchor="middle"
-          fontFamily="Arial, sans-serif"
-          fontWeight="900"
-          fontSize="21"
-          fill="#011523"
-        >
-          C
-        </text>
+        <circle cx="28" cy="21" r="2.4" fill="#00060D" />
+        <circle cx="49" cy="32" r="3.4" fill="#FAFAFA" />
       </svg>
 
       {!compact && (
         <span className="flex flex-col leading-none">
-          <span className="font-display text-base font-bold tracking-[-0.02em] text-[#F1F7FC]">
-            COMSYS <span className="text-[#E0BE53]">&apos;27</span>
+          <span className="text-base font-bold tracking-[-0.02em] text-[#FAFAFA]">
+            COMSYS <span className="text-[#FFCC00]">&apos;27</span>
           </span>
-          <span className="mt-1 font-mono text-[10px] text-[#9EB8CC]">
+          <span className="mt-1 text-[11px] font-medium text-[#9EB8CC]">
             Educational Trust
           </span>
         </span>

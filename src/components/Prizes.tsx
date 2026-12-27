@@ -53,14 +53,14 @@ export function Prizes() {
                 transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE }}
                 className={`flex flex-col rounded-3xl p-7 sm:p-8 ${
                   isChampion
-                    ? "order-first border border-white/40 bg-[#E0BE53] text-[#011523] lg:order-none lg:-my-3"
-                    : "liquid-card text-[#F1F7FC]"
+                    ? "order-first border-2 border-[#00060D] bg-[#FFCC00] text-[#00060D] lg:order-none lg:-my-3"
+                    : "liquid-card text-[#FAFAFA]"
                 }`}
                 style={
                   isChampion
                     ? {
                         boxShadow:
-                          "inset 0 1px 0 rgba(255,255,255,0.55), 8px 8px 0 rgba(0, 136, 204, 0.85)",
+                          "0 0 0 2px #FFCC00, 8px 8px 0 rgba(42, 63, 229, 0.9)",
                       }
                     : undefined
                 }

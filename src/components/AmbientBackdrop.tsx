@@ -2,21 +2,22 @@
 
 import React, { useEffect, useRef } from "react";
 
-interface Particle {
+interface Runner {
+  laneY: number;
   x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  r: number;
-  isGold: boolean;
+  speed: number;
+  dir: 1 | -1;
   phase: number;
+  ghostOffset: number;
+  ghostColor: string;
 }
 
 /**
- * Full-viewport ambient motion backdrop combining:
- * - Slowly drifting liquid COMSYS Blue (#0088CC), Sky (#38BDF8) & Trust Gold (#E0BE53) aurora orbs
- * - 60fps HTML5 Canvas optical neural-mesh particles with subtle wave drift & mouse parallax
- * - Risograph halftone dot texture for tactile depth behind liquid-glass panels
+ * Full-viewport live 60fps Pac-Man Arcade Maze backdrop:
+ * - Authentic Pac-Man Maze Blue (#2A3FE5 / #0088CC) horizontal corridors
+ * - Glowing dotted pellets along every lane
+ * - Smooth animated Pac-Man chomping pellets followed by patrolling COMSYS-palette ghosts
+ * - Deep navy-black vignette keeping all Apple SF Pro text razor-sharp
  */
 export function AmbientBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -34,8 +35,6 @@ export function AmbientBackdrop() {
     let width = window.innerWidth;
     let height = window.innerHeight;
     let rafId = 0;
-    const pointer = { x: width * 0.5, y: height * 0.4, active: false };
-
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const resize = () => {
@@ -50,115 +49,139 @@ export function AmbientBackdrop() {
 
     resize();
 
-    const count = Math.min(Math.max(Math.floor((width * height) / 22000), 34), 68);
-    const particles: Particle[] = Array.from({ length: count }, (_, i) => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.36,
-      vy: (Math.random() - 0.5) * 0.36,
-      r: 1.4 + Math.random() * 2.1,
-      isGold: i % 4 === 0,
-      phase: Math.random() * Math.PI * 2,
-    }));
+    const runners: Runner[] = [
+      {
+        laneY: 0.22,
+        x: width * 0.2,
+        speed: 0.9,
+        dir: 1,
+        phase: 0,
+        ghostOffset: -72,
+        ghostColor: "#38BDF8",
+      },
+      {
+        laneY: 0.56,
+        x: width * 0.78,
+        speed: 0.72,
+        dir: -1,
+        phase: 1.4,
+        ghostOffset: 76,
+        ghostColor: "#F4B9B0",
+      },
+      {
+        laneY: 0.86,
+        x: width * 0.45,
+        speed: 0.82,
+        dir: 1,
+        phase: 2.8,
+        ghostOffset: -70,
+        ghostColor: "#0088CC",
+      },
+    ];
 
-    const onPointerMove = (e: PointerEvent) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-      pointer.active = true;
+    const drawGhost = (
+      x: number,
+      y: number,
+      r: number,
+      color: string,
+      dir: 1 | -1,
+      time: number
+    ) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = color;
+      ctx.globalAlpha = 0.28;
+
+      ctx.beginPath();
+      ctx.arc(0, -r * 0.15, r, Math.PI, 0, false);
+      ctx.lineTo(r, r * 0.9);
+      const wave = Math.sin(time * 0.01) * 2.5;
+      ctx.lineTo(r * 0.5, r * 0.6 + wave);
+      ctx.lineTo(0, r * 0.92);
+      ctx.lineTo(-r * 0.5, r * 0.6 - wave);
+      ctx.lineTo(-r, r * 0.9);
+      ctx.closePath();
+      ctx.fill();
+
+      // Eyes
+      ctx.globalAlpha = 0.5;
+      ctx.fillStyle = "#FAFAFA";
+      ctx.beginPath();
+      ctx.arc(-r * 0.35 + dir * 1.5, -r * 0.2, r * 0.24, 0, Math.PI * 2);
+      ctx.arc(r * 0.35 + dir * 1.5, -r * 0.2, r * 0.24, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#2A3FE5";
+      ctx.beginPath();
+      ctx.arc(-r * 0.35 + dir * 3, -r * 0.2, r * 0.12, 0, Math.PI * 2);
+      ctx.arc(r * 0.35 + dir * 3, -r * 0.2, r * 0.12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     };
 
     const draw = (time: number) => {
       ctx.clearRect(0, 0, width, height);
 
-      // Animated subtle optical scan ribbons echoing image dehazing
-      const ribbonY1 = (Math.sin(time * 0.00032) * 0.28 + 0.35) * height;
-      const ribbonY2 = (Math.cos(time * 0.00026) * 0.25 + 0.72) * height;
+      // Subtle Pac-Man double maze walls framing each horizontal lane
+      runners.forEach((runner) => {
+        const y = runner.laneY * height;
+        const laneH = 44;
 
-      ctx.save();
-      ctx.beginPath();
-      for (let x = 0; x <= width; x += 28) {
-        const y =
-          ribbonY1 +
-          Math.sin(x * 0.0045 + time * 0.00065) * 42 +
-          Math.cos(x * 0.002 - time * 0.0004) * 18;
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.14)";
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-
-      ctx.beginPath();
-      for (let x = 0; x <= width; x += 28) {
-        const y =
-          ribbonY2 +
-          Math.cos(x * 0.004 - time * 0.0005) * 38 +
-          Math.sin(x * 0.0024 + time * 0.00045) * 16;
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = "rgba(224, 190, 83, 0.13)";
-      ctx.lineWidth = 1.25;
-      ctx.stroke();
-      ctx.restore();
-
-      // Move & connect particles
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        if (!prefersReduced) {
-          p.x += p.vx;
-          p.y += p.vy + Math.sin(time * 0.0007 + p.phase) * 0.08;
-        }
-        if (p.x < -12) p.x = width + 12;
-        if (p.x > width + 12) p.x = -12;
-        if (p.y < -12) p.y = height + 12;
-        if (p.y > height + 12) p.y = -12;
-
-        // Subtle attraction line to pointer
-        if (pointer.active) {
-          const dx = pointer.x - p.x;
-          const dy = pointer.y - p.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 170) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(pointer.x, pointer.y);
-            ctx.strokeStyle = p.isGold
-              ? `rgba(224, 190, 83, ${(1 - dist / 170) * 0.28})`
-              : `rgba(56, 189, 248, ${(1 - dist / 170) * 0.24})`;
-            ctx.lineWidth = 0.85;
-            ctx.stroke();
-          }
-        }
-
-        // Connect neighboring nodes
-        for (let j = i + 1; j < particles.length; j++) {
-          const q = particles[j];
-          const dx = p.x - q.x;
-          const dy = p.y - q.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 145) {
-            const alpha = (1 - dist / 145) * 0.16;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle =
-              p.isGold || q.isGold
-                ? `rgba(224, 190, 83, ${alpha})`
-                : `rgba(0, 136, 204, ${alpha * 1.3})`;
-            ctx.lineWidth = 0.75;
-            ctx.stroke();
-          }
-        }
-
-        // Draw node
+        ctx.save();
+        ctx.strokeStyle = "rgba(42, 63, 229, 0.22)";
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.isGold
-          ? "rgba(224, 190, 83, 0.72)"
-          : "rgba(56, 189, 248, 0.62)";
+        ctx.moveTo(0, y - laneH / 2);
+        ctx.lineTo(width, y - laneH / 2);
+        ctx.moveTo(0, y + laneH / 2);
+        ctx.lineTo(width, y + laneH / 2);
+        ctx.stroke();
+
+        // Pellet trail ahead of Pac-Man
+        const gap = 36;
+        for (let px = 18; px < width; px += gap) {
+          const isAhead =
+            runner.dir === 1 ? px > runner.x + 8 : px < runner.x - 8;
+          const isPowerPellet = Math.round(px / gap) % 10 === 0;
+          if (!isAhead) continue;
+
+          ctx.fillStyle = isPowerPellet
+            ? `rgba(255, 204, 0, ${0.28 + Math.sin(time * 0.006 + px) * 0.14})`
+            : "rgba(255, 204, 0, 0.16)";
+          ctx.beginPath();
+          ctx.arc(px, y, isPowerPellet ? 5.2 : 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Move Pac-Man
+        if (!prefersReduced) {
+          runner.x += runner.speed * runner.dir;
+          if (runner.dir === 1 && runner.x > width + 110) runner.x = -90;
+          if (runner.dir === -1 && runner.x < -110) runner.x = width + 90;
+        }
+
+        // Draw Pac-Man
+        const mouth = 0.08 + Math.abs(Math.sin(time * 0.011 + runner.phase)) * 0.42;
+        const angle = runner.dir === 1 ? 0 : Math.PI;
+        ctx.fillStyle = "rgba(255, 204, 0, 0.34)";
+        ctx.beginPath();
+        ctx.moveTo(runner.x, y);
+        ctx.arc(runner.x, y, 14, angle + mouth, angle + Math.PI * 2 - mouth, false);
+        ctx.closePath();
         ctx.fill();
-      }
+
+        // Trailing Ghost
+        drawGhost(
+          runner.x + runner.ghostOffset,
+          y,
+          12,
+          runner.ghostColor,
+          runner.dir,
+          time
+        );
+
+        ctx.restore();
+      });
 
       if (!prefersReduced) {
         rafId = window.requestAnimationFrame(draw);
@@ -166,34 +189,32 @@ export function AmbientBackdrop() {
     };
 
     window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
     rafId = window.requestAnimationFrame(draw);
 
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
-      window.removeEventListener("pointermove", onPointerMove);
     };
   }, []);
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#011523]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#00060D]"
       aria-hidden="true"
     >
-      {/* Drifting Liquid Aurora Orbs in authentic COMSYS palette */}
-      <div className="orb-blue absolute -top-32 -left-32 h-[540px] w-[540px] rounded-full bg-[#0088cc]/38 blur-[110px]" />
-      <div className="orb-gold absolute top-[24%] -right-24 h-[460px] w-[460px] rounded-full bg-[#e0be53]/26 blur-[120px]" />
-      <div className="orb-sky absolute -bottom-36 left-[28%] h-[500px] w-[560px] rounded-full bg-[#38bdf8]/24 blur-[120px]" />
+      {/* Subtle COMSYS Blue & Maze Blue ambient glow pools */}
+      <div className="absolute -top-40 left-[12%] h-[460px] w-[620px] rounded-full bg-[#2A3FE5]/22 blur-[140px]" />
+      <div className="absolute top-[42%] -right-32 h-[420px] w-[420px] rounded-full bg-[#0088CC]/20 blur-[130px]" />
+      <div className="absolute -bottom-40 left-[25%] h-[420px] w-[520px] rounded-full bg-[#E0BE53]/12 blur-[140px]" />
 
-      {/* Deep navy vignette so text contrast stays razor-sharp */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(1,21,35,0.22)_0%,rgba(1,14,24,0.78)_100%)]" />
+      {/* Subtle dotted arcade pellet backdrop */}
+      <div className="pellet-grid absolute inset-0 opacity-45" />
 
-      {/* Live 60fps canvas neural / optical wave layer */}
+      {/* Live 60fps Pac-Man maze canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 
-      {/* Subtle Risograph halftone dot texture */}
-      <div className="riso-halftone absolute inset-0 opacity-45" />
+      {/* Calm readability vignette */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_85%_80%_at_50%_45%,rgba(0,6,13,0.16)_0%,rgba(0,6,13,0.72)_100%)]" />
     </div>
   );
 }

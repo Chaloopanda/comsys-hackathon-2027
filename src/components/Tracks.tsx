@@ -73,8 +73,8 @@ export function Tracks() {
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 px-6 py-4 sm:px-8">
             <div className="flex items-center gap-3.5">
               <span
-                className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E0BE53] text-[#011523]"
-                style={{ boxShadow: "3px 3px 0 rgba(0, 136, 204, 0.85)" }}
+                className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFCC00] text-[#00060D]"
+                style={{ boxShadow: "3px 3px 0 rgba(42, 63, 229, 0.9)" }}
               >
                 <TrackOneIcon className="h-5 w-5" strokeWidth={2.2} />
               </span>
@@ -187,15 +187,15 @@ export function Tracks() {
                         <rect x="190" y="204" width="102" height="140" rx="4" />
                         <rect x="562" y="238" width="104" height="106" rx="4" />
                       </g>
-                      <g fontFamily="Overpass Mono, monospace" fontSize="11" fontWeight="700">
-                        <rect x="436" y="114" width="106" height="21" rx="4" fill="#E0BE53" />
-                        <text x="444" y="129" fill="#011523">tower · 0.94</text>
+                      <g fontFamily="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" fontSize="11" fontWeight="700">
+                        <rect x="436" y="114" width="106" height="21" rx="4" fill="#FFCC00" />
+                        <text x="444" y="129" fill="#00060D">tower · 0.94</text>
 
-                        <rect x="190" y="180" width="98" height="21" rx="4" fill="#E0BE53" />
-                        <text x="198" y="195" fill="#011523">hall · 0.91</text>
+                        <rect x="190" y="180" width="98" height="21" rx="4" fill="#FFCC00" />
+                        <text x="198" y="195" fill="#00060D">hall · 0.91</text>
 
-                        <rect x="562" y="214" width="108" height="21" rx="4" fill="#0088CC" />
-                        <text x="570" y="229" fill="#F1F7FC">block · 0.89</text>
+                        <rect x="562" y="214" width="108" height="21" rx="4" fill="#2A3FE5" />
+                        <text x="570" y="229" fill="#FAFAFA">block · 0.89</text>
                       </g>
                     </>
                   )}
@@ -227,8 +227,8 @@ export function Tracks() {
                   aria-hidden="true"
                 >
                   <div
-                    className="absolute top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#011523] bg-[#E0BE53] text-[#011523]"
-                    style={{ boxShadow: "3px 3px 0 rgba(0, 136, 204, 0.9)" }}
+                    className="absolute top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#00060D] bg-[#FFCC00] text-[#00060D]"
+                    style={{ boxShadow: "3px 3px 0 rgba(42, 63, 229, 0.95)" }}
                   >
                     <MoveHorizontal className="h-5 w-5" strokeWidth={2.2} />
                   </div>

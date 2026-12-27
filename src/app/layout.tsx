@@ -1,24 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Overpass_Mono } from "next/font/google";
 import { eventMeta } from "@/config/hackathon";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const overpassMono = Overpass_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-overpass-mono",
-  display: "swap",
-});
-
 export const viewport: Viewport = {
-  themeColor: "#011523",
+  themeColor: "#00060D",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -66,11 +51,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${overpassMono.variable} dark scroll-smooth`}
-    >
-      <body className="min-h-screen bg-[#011523] font-sans text-[#F1F7FC] antialiased selection:bg-[#E0BE53] selection:text-[#011523]">
+    <html lang="en" className="dark scroll-smooth">
+      <body className="min-h-screen bg-[#00060D] font-sans text-[#FAFAFA] antialiased selection:bg-[#FFCC00] selection:text-[#00060D]">
         {children}
       </body>
     </html>

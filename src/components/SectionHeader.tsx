@@ -33,17 +33,15 @@ export function SectionHeader({
       className={`${isCenter ? "mx-auto max-w-3xl text-center" : "max-w-3xl"} ${className}`}
     >
       <div
-        className={`inline-flex items-center gap-2.5 rounded-full border border-[#38BDF8]/30 bg-[#042238]/65 px-3 py-1 font-mono text-xs text-[#E0BE53] backdrop-blur-md ${
+        className={`inline-flex items-center gap-2.5 rounded-full border-2 border-dotted border-[#FFCC00]/65 bg-[#011523]/75 px-3.5 py-1 text-xs font-semibold text-[#FFCC00] backdrop-blur-md ${
           isCenter ? "mx-auto" : ""
         }`}
-        style={{ boxShadow: "3px 3px 0 rgba(0, 136, 204, 0.42)" }}
       >
-        {index && (
-          <span className="font-bold tabular-nums text-[#38BDF8]">{index}</span>
-        )}
+        <span className="h-2 w-2 rounded-full bg-[#FFCC00]" aria-hidden="true" />
+        {index && <span className="tabular-nums text-[#38BDF8]">LVL {index}</span>}
         <span>{eyebrow}</span>
       </div>
-      <h2 className="mt-4 font-display text-3xl font-bold leading-[1.06] tracking-[-0.03em] text-[#F1F7FC] sm:text-5xl">
+      <h2 className="mt-4 text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[#FAFAFA] sm:text-5xl">
         {title}
       </h2>
       {description && (

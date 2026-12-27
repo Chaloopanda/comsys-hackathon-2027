@@ -81,7 +81,7 @@ export function Guidelines() {
                       whileInView={{ width: criterion.weight }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.8, ease: EASE }}
-                      className="h-full rounded-full bg-gradient-to-r from-[#0088CC] via-[#38BDF8] to-[#E0BE53]"
+                      className="h-full rounded-full bg-gradient-to-r from-[#2A3FE5] via-[#38BDF8] to-[#FFCC00]"
                     />
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-[#9EB8CC]">
