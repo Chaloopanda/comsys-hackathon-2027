@@ -60,8 +60,6 @@ export interface EventMeta {
   sponsorProspectusUrl: string | null;
   contactEmail: string;
   sponsorEmail: string;
-  developerName: string;
-  developerGithubUrl: string;
   siteUrl: string;
   socialLinks: SocialLink[];
 }
@@ -208,8 +206,6 @@ export const eventMeta: EventMeta = {
   sponsorProspectusUrl: null,
   contactEmail: "comsyseducationaltrust@gmail.com",
   sponsorEmail: "comsyseducationaltrust@gmail.com",
-  developerName: "Sohan Das (@Chaloopanda)",
-  developerGithubUrl: "https://github.com/Chaloopanda",
   siteUrl: "https://comsyshackathon2027.vercel.app",
   socialLinks: [
     {
@@ -221,11 +217,6 @@ export const eventMeta: EventMeta = {
       platform: "website",
       label: "COMSYS Conference Portal",
       href: "https://comsysconf.org",
-    },
-    {
-      platform: "github",
-      label: "GitHub (Chaloopanda)",
-      href: "https://github.com/Chaloopanda",
     },
     {
       platform: "email",
