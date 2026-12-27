@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: #011523;
+  --color-navy-soft: #062840;
+  --color-comsys-blue: #0088cc;
+  --color-comsys-blue-dark: #026191;
+  --color-comsys-sky: #f2f8f9;
+  --color-comsys-gold: #e0be53;
+  --color-comsys-gold-dark: #b49843;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-merriweather), Georgia, Cambria, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+  --comsys-navy: #011523;
+  --comsys-blue: #0088cc;
+  --comsys-blue-dark: #026191;
+  --comsys-gold: #e0be53;
+  --comsys-gold-dark: #9c7f28;
+  --comsys-sky: #f2f8f9;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #ffffff;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: #1f2937;
+  overflow-x: hidden;
+}
+
+/* Subtle institutional grid overlay for deep navy hero/footer bands */
+.bg-navy-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.academic-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(1, 21, 35, 0.04);
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.academic-card-hover:hover {
+  border-color: #0088cc;
+  box-shadow: 0 10px 28px -14px rgba(1, 21, 35, 0.22);
+}
+
+.font-display {
+  font-family: var(--font-merriweather), Georgia, Cambria, serif;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #026191;
 }
