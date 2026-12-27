@@ -1,82 +1,263 @@
 @import "tailwindcss";
 
 /*
- * COMSYS Hackathon 2027 — Dramatic × COMSYS Design System
- * Built from imported skills:
- * - dramatic (bergside/awesome-design-skills) — #09090B / #FAFAFA / Outfit / high-contrast
- * - COMSYS heritage palette — Trust Gold (#E0BE53) + Institutional Blue (#2B8FD4)
- * - unslop craft discipline (heydamir/unslop, CC BY 4.0) — crisp contrast, zero fake slop
+ * COMSYS Hackathon 2027 — Riso × Liquid Glass (Dark COMSYS Edition)
+ * - Riso skill (bergside/awesome-design-skills): Space Grotesk, Overpass Mono,
+ *   two-color print discipline & signature offset registration shadows.
+ * - Real COMSYS colors (comsysconf.org & comsystrust.org):
+ *   Deep Navy #011523 · COMSYS Blue #0088CC / #38BDF8 · Trust Gold #E0BE53
+ * - Liquid Glass: translucent refractive panes, crisp specular top rims, sheen sweep.
  */
 
 @theme inline {
-  --color-stage: #09090b;
-  --color-surface: #111115;
-  --color-raised: #18181e;
-  --color-ink: #fafafa;
-  --color-ink-secondary: #c4c4cc;
-  --color-ink-muted: #8b8b96;
+  --color-navy: #011523;
+  --color-navy-deep: #010e18;
+  --color-navy-surface: #042238;
+  --color-comsys-blue: #0088cc;
+  --color-comsys-sky: #38bdf8;
   --color-gold: #e0be53;
-  --color-gold-bright: #ecd073;
-  --color-comsys-blue: #2b8fd4;
-  --color-positive: #22c55e;
+  --color-gold-bright: #f0d57c;
+  --color-paper-ink: #f1f7fc;
+  --color-muted: #9eb8cc;
 
-  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-overpass-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
   color-scheme: dark;
-  --hairline: rgba(250, 250, 250, 0.1);
-  --hairline-strong: rgba(250, 250, 250, 0.22);
-  --ease-dramatic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+  --riso-blue: #0088cc;
+  --riso-sky: #38bdf8;
+  --riso-gold: #e0be53;
+  --navy: #011523;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #09090b;
+  background-color: #011523;
 }
 
 body {
-  background-color: #09090b;
-  color: #fafafa;
+  background-color: #011523;
+  color: #f1f7fc;
   overflow-x: hidden;
 }
 
 .font-display {
-  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
 }
 
-.stage-panel {
-  background-color: #111115;
-  border: 1px solid var(--hairline);
+/* Signature Liquid Glass surface with subtle Riso offset print-shadow */
+.liquid-glass {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(6, 38, 62, 0.62) 0%,
+    rgba(1, 21, 35, 0.56) 100%
+  );
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(195, 230, 236, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 136, 204, 0.14),
+    0 18px 46px -22px rgba(0, 0, 0, 0.72);
 }
 
-.stage-panel-hover {
-  background-color: #111115;
-  border: 1px solid var(--hairline);
-  transition: border-color 180ms var(--ease-dramatic),
-    background-color 180ms var(--ease-dramatic);
+.liquid-glass-riso {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(8, 44, 72, 0.68) 0%,
+    rgba(2, 23, 39, 0.62) 100%
+  );
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  border: 1px solid rgba(224, 190, 83, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 0 0 1px rgba(56, 189, 248, 0.08),
+    7px 7px 0px rgba(0, 136, 204, 0.5),
+    0 24px 60px -24px rgba(0, 0, 0, 0.78);
+  transition:
+    transform 240ms var(--ease-liquid),
+    border-color 240ms var(--ease-liquid),
+    box-shadow 240ms var(--ease-liquid);
 }
 
-.stage-panel-hover:hover {
-  border-color: rgba(224, 190, 83, 0.55);
-  background-color: #15151b;
+.liquid-glass-riso:hover {
+  transform: translate(-2px, -2px);
+  border-color: rgba(224, 190, 83, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 0 0 1px rgba(224, 190, 83, 0.14),
+    10px 10px 0px rgba(0, 136, 204, 0.68),
+    0 28px 70px -24px rgba(0, 136, 204, 0.35);
 }
 
-/* Subtle architectural grid lines for dramatic hero depth */
-.hero-lines {
-  background-image: linear-gradient(
-      to right,
-      rgba(250, 250, 250, 0.04) 1px,
-      transparent 1px
-    ),
-    linear-gradient(to bottom, rgba(250, 250, 250, 0.04) 1px, transparent 1px);
-  background-size: 96px 96px;
+.liquid-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    150deg,
+    rgba(6, 40, 66, 0.56) 0%,
+    rgba(1, 21, 35, 0.5) 100%
+  );
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(195, 230, 236, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    5px 5px 0px rgba(0, 136, 204, 0.28);
+  transition:
+    transform 220ms var(--ease-liquid),
+    border-color 220ms var(--ease-liquid),
+    box-shadow 220ms var(--ease-liquid);
 }
 
-/* Subtle slow marquee for the structural ticker band */
-@keyframes comsys-marquee {
+.liquid-card:hover {
+  transform: translate(-2px, -2px);
+  border-color: rgba(224, 190, 83, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    8px 8px 0px rgba(224, 190, 83, 0.42);
+}
+
+/* Specular sheen sweep on hover */
+.liquid-card::after {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 58%
+  );
+  transform: translateX(-60%);
+  transition: transform 720ms var(--ease-liquid);
+  pointer-events: none;
+}
+
+.liquid-card:hover::after {
+  transform: translateX(60%);
+}
+
+/* Riso tactile button */
+.btn-riso-gold {
+  background: #e0be53;
+  color: #011523;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    4px 4px 0px rgba(0, 136, 204, 0.85);
+  transition:
+    transform 160ms var(--ease-liquid),
+    background-color 160ms var(--ease-liquid),
+    box-shadow 160ms var(--ease-liquid);
+}
+
+.btn-riso-gold:hover {
+  background: #f0d57c;
+  transform: translate(-2px, -2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    6px 6px 0px rgba(56, 189, 248, 0.95);
+}
+
+.btn-riso-gold:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px rgba(0, 136, 204, 0.8);
+}
+
+.btn-liquid-glass {
+  background: rgba(6, 40, 66, 0.55);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(195, 230, 236, 0.28);
+  color: #f1f7fc;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    4px 4px 0px rgba(1, 21, 35, 0.65);
+  transition:
+    transform 160ms var(--ease-liquid),
+    border-color 160ms var(--ease-liquid),
+    box-shadow 160ms var(--ease-liquid);
+}
+
+.btn-liquid-glass:hover {
+  border-color: rgba(224, 190, 83, 0.72);
+  color: #f0d57c;
+  transform: translate(-1px, -1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    5px 5px 0px rgba(0, 136, 204, 0.55);
+}
+
+/* Risograph two-color offset text shadow for hero display type */
+.riso-offset-title {
+  text-shadow:
+    4px 4px 0 rgba(0, 136, 204, 0.55),
+    -1px -1px 0 rgba(224, 190, 83, 0.16);
+}
+
+/* Subtle halftone dot paper texture */
+.riso-halftone {
+  background-image: radial-gradient(
+    rgba(195, 230, 236, 0.12) 1px,
+    transparent 1px
+  );
+  background-size: 14px 14px;
+}
+
+/* Slow drifting liquid aurora blobs behind the glass */
+@keyframes float-orb-1 {
+  0%,
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 10%, 0) scale(1.14);
+  }
+}
+
+@keyframes float-orb-2 {
+  0%,
+  100% {
+    transform: translate3d(6%, 8%, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-10%, -8%, 0) scale(0.92);
+  }
+}
+
+@keyframes float-orb-3 {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12%, -10%, 0) scale(1.12);
+  }
+}
+
+.orb-blue {
+  animation: float-orb-1 22s ease-in-out infinite;
+}
+
+.orb-gold {
+  animation: float-orb-2 26s ease-in-out infinite;
+}
+
+.orb-sky {
+  animation: float-orb-3 19s ease-in-out infinite;
+}
+
+/* Slow riso marquee */
+@keyframes riso-marquee {
   0% {
     transform: translateX(0);
   }
@@ -88,7 +269,7 @@ body {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: comsys-marquee 32s linear infinite;
+  animation: riso-marquee 28s linear infinite;
 }
 
 .marquee-track:hover {
@@ -96,6 +277,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .orb-blue,
+  .orb-gold,
+  .orb-sky,
   .marquee-track {
     animation: none;
   }
@@ -105,10 +289,10 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: #010e18;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(250, 250, 250, 0.2);
+  background: rgba(0, 136, 204, 0.45);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {

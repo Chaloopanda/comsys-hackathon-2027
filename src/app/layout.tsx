@@ -1,24 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Overpass_Mono } from "next/font/google";
 import { eventMeta } from "@/config/hackathon";
 import "./globals.css";
 
-const outfit = Outfit({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  variable: "--font-outfit",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const overpassMono = Overpass_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-overpass-mono",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#09090B",
+  themeColor: "#011523",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -68,9 +68,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${jetbrainsMono.variable} dark scroll-smooth`}
+      className={`${spaceGrotesk.variable} ${overpassMono.variable} dark scroll-smooth`}
     >
-      <body className="min-h-screen bg-[#09090B] font-sans text-[#FAFAFA] antialiased selection:bg-[#E0BE53] selection:text-[#09090B]">
+      <body className="min-h-screen bg-[#011523] font-sans text-[#F1F7FC] antialiased selection:bg-[#E0BE53] selection:text-[#011523]">
         {children}
       </body>
     </html>

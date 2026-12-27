@@ -16,10 +16,7 @@ export function Team() {
   const showJury = featureFlags.juryRevealed && teamMembers.length > 0;
 
   return (
-    <section
-      id="team"
-      className="scroll-mt-20 border-b border-white/10 bg-[#0C0C10] py-20 sm:py-28"
-    >
+    <section id="team" className="relative scroll-mt-24 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="08"
@@ -33,19 +30,19 @@ export function Team() {
           {trustLeadership.map((leader, idx) => (
             <motion.div
               key={leader.name}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.35, delay: idx * 0.03, ease: EASE }}
-              className="stage-panel-hover flex flex-col rounded-xl p-5"
+              transition={{ duration: 0.4, delay: idx * 0.04, ease: EASE }}
+              className="liquid-card flex flex-col rounded-2xl p-5"
             >
-              <span className="font-mono text-[11px] font-semibold text-[#E0BE53]">
+              <span className="font-mono text-[11px] font-bold text-[#E0BE53]">
                 {leader.role}
               </span>
-              <h3 className="mt-2 font-display text-lg font-bold text-[#FAFAFA]">
+              <h3 className="mt-2 font-display text-lg font-bold text-[#F1F7FC]">
                 {leader.name}
               </h3>
-              <p className="mt-1 flex-1 text-xs text-[#8B8B96]">
+              <p className="mt-1 flex-1 text-xs text-[#9EB8CC]">
                 {leader.affiliation}
               </p>
               {leader.profileUrl && (
@@ -53,29 +50,29 @@ export function Team() {
                   href={leader.profileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-1 font-mono text-xs text-[#C4C4CC] transition-colors hover:text-[#E0BE53]"
+                  className="mt-4 inline-flex items-center gap-1 font-mono text-xs text-[#38BDF8] hover:text-[#E0BE53]"
                 >
                   Profile
-                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
                 </a>
               )}
             </motion.div>
           ))}
 
-          <div className="flex flex-col justify-between rounded-xl border border-dashed border-white/25 bg-[#111115]/50 p-5">
+          <div className="liquid-card flex flex-col justify-between rounded-2xl border-dashed border-[#38BDF8]/40 p-5">
             <div>
-              <span className="font-mono text-[11px] font-semibold text-[#2B8FD4]">
+              <span className="font-mono text-[11px] font-bold text-[#38BDF8]">
                 2027 Edition
               </span>
-              <h3 className="mt-2 font-display text-lg font-bold text-[#FAFAFA]">
+              <h3 className="mt-2 font-display text-lg font-bold text-[#F1F7FC]">
                 Problem-Setters &amp; Jury
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#8B8B96]">
+              <p className="mt-1 text-xs leading-relaxed text-[#9EB8CC]">
                 Organizing leads, reviewers, and mentors will be listed here when
                 confirmed.
               </p>
             </div>
-            <span className="mt-4 font-mono text-xs text-[#E0BE53]">
+            <span className="mt-4 font-mono text-xs font-bold text-[#E0BE53]">
               Announcing Soon
             </span>
           </div>
@@ -83,25 +80,25 @@ export function Team() {
 
         {showJury && (
           <div className="mt-14">
-            <h3 className="mb-6 text-center font-display text-2xl font-bold text-[#FAFAFA]">
+            <h3 className="mb-6 text-center font-display text-2xl font-bold text-[#F1F7FC]">
               2027 Committee &amp; Jury
             </h3>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {teamMembers.map((member) => (
                 <div
                   key={`${member.name}-${member.role}`}
-                  className="stage-panel rounded-xl p-5"
+                  className="liquid-card rounded-2xl p-5"
                 >
-                  <span className="font-mono text-[11px] text-[#8B8B96]">
+                  <span className="font-mono text-[11px] text-[#38BDF8]">
                     {member.category}
                   </span>
-                  <h4 className="mt-2 font-display text-base font-bold text-[#FAFAFA]">
+                  <h4 className="mt-2 font-display text-base font-bold text-[#F1F7FC]">
                     {member.name}
                   </h4>
-                  <p className="mt-0.5 text-xs font-medium text-[#E0BE53]">
+                  <p className="mt-0.5 text-xs font-semibold text-[#E0BE53]">
                     {member.role}
                   </p>
-                  <p className="mt-1 text-xs text-[#8B8B96]">
+                  <p className="mt-1 text-xs text-[#9EB8CC]">
                     {member.affiliation}
                   </p>
                 </div>
