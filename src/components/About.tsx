@@ -9,101 +9,110 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 const pillars = [
   {
-    title: "Continual innovation",
+    title: "Continual Innovation",
     description:
       "Supporting research, creativity, and entrepreneurship across computing and systems engineering.",
   },
   {
-    title: "Research-grounded problems",
+    title: "Research-Grade Problems",
     description:
-      "Challenges drawn from active computer science tasks — from NLP and speech to image restoration.",
+      "Challenges rooted in active computer science research — from NLP and speech to image restoration.",
   },
   {
-    title: "International academic backing",
+    title: "Global Academic Backing",
     description:
-      "Organized by the trust behind the COMSYS and ICDEC conferences (Springer LNNS proceedings).",
+      "Backed by the trust behind the international COMSYS and ICDEC conferences (Springer LNNS).",
   },
   {
-    title: "Cross-institution participation",
+    title: "Cross-Campus Collaboration",
     description:
-      "Open to student builders, faculty advisors, and mentors collaborating across campuses.",
+      "Student builders, faculty advisors, and mentors working together across institutions.",
   },
 ];
 
 export function About() {
   return (
-    <section id="about" className="scroll-mt-24 bg-white py-20 sm:py-24">
+    <section
+      id="about"
+      className="scroll-mt-20 border-b border-white/10 bg-[#0C0C10] py-20 sm:py-28"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <SectionHeader
-              eyebrow="About the trust"
-              title="Academic rigor paired with applied systems work"
-              description={`Founded in Kolkata in 2022 by seven academicians, ${eventMeta.organizer} oversees the international COMSYS and ICDEC conference series alongside student hackathons and technical outreach.`}
+              index="02"
+              eyebrow="About the Trust"
+              title="Academic rigor. Engineered for real evaluation."
+              description={`Founded in Kolkata in 2022 by seven academicians, ${eventMeta.organizer} oversees the international COMSYS and ICDEC conferences alongside technical hackathons and outreach.`}
             />
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#415262]">
-              Previous COMSYS conferences have been hosted at Jalpaiguri Government
-              Engineering College, NEHU, IIT Ropar, IIT Mandi, BITS Pilani (Goa),
-              Warsaw University of Technology (Poland), and Škoda Auto University
-              (Czech Republic). The 8th edition in 2027 is scheduled for The Alan
-              Turing Institute and Linacre College, University of Oxford (UK).
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#A1A1AA]">
+              COMSYS conferences have been hosted at{" "}
+              <span className="font-medium text-[#FAFAFA]">
+                Jalpaiguri Government Engineering College, NEHU, IIT Ropar, IIT
+                Mandi, BITS Pilani (Goa), Warsaw University of Technology
+                (Poland), and Škoda Auto University (Czech Republic)
+              </span>
+              . The 8th edition in 2027 is scheduled for{" "}
+              <span className="font-medium text-[#E0BE53]">
+                The Alan Turing Institute &amp; Linacre College, University of
+                Oxford (UK)
+              </span>
+              .
             </p>
-            <p className="mt-4 font-mono text-xs text-[#5d6e7e]">
+            <p className="mt-4 font-mono text-xs text-[#8B8B96]">
               {eventMeta.trustRegn} · Section 60 &amp; Rule 69, West Bengal Government
             </p>
           </div>
 
-          {/* Hairline-divided metrics */}
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-[#0c1f30]/10 bg-[#f6f8fa]">
-              <div className="grid grid-cols-2 divide-x divide-y divide-[#0c1f30]/8">
-                {stats.map((stat, idx) => (
-                  <motion.div
-                    key={stat.id}
-                    initial={{ opacity: 0, y: 8 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.35, delay: idx * 0.04, ease: EASE }}
-                    className="p-6"
-                  >
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-display text-3xl font-medium tabular-nums text-[#0c1f30]">
-                        {stat.value}
+            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/12 bg-white/10">
+              {stats.map((stat, idx) => (
+                <motion.div
+                  key={stat.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.35, delay: idx * 0.04, ease: EASE }}
+                  className="bg-[#111115] p-6"
+                >
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-display text-4xl font-black tabular-nums text-[#E0BE53]">
+                      {stat.value}
+                    </span>
+                    {stat.isTentative && (
+                      <span className="font-mono text-[10px] text-[#8B8B96]">
+                        Tentative
                       </span>
-                      {stat.isTentative && (
-                        <span className="text-xs text-[#5d6e7e]">Tentative</span>
-                      )}
-                    </div>
-                    <div className="mt-2 text-sm font-medium text-[#0c1f30]">
-                      {stat.label}
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-[#5d6e7e]">
-                      {stat.detail}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
+                    )}
+                  </div>
+                  <div className="mt-2 text-sm font-semibold text-[#FAFAFA]">
+                    {stat.label}
+                  </div>
+                  <p className="mt-1 text-xs leading-relaxed text-[#8B8B96]">
+                    {stat.detail}
+                  </p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* Clean border-top pillars */}
-        <div className="mt-16 grid gap-8 border-t border-[#0c1f30]/10 pt-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid gap-8 border-t border-white/10 pt-12 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map((item, idx) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.35, delay: idx * 0.04, ease: EASE }}
+              transition={{ duration: 0.35, delay: idx * 0.05, ease: EASE }}
             >
-              <span className="font-mono text-xs tabular-nums text-[#5d6e7e]">
-                0{idx + 1}
+              <span className="font-mono text-xs font-bold tabular-nums text-[#2B8FD4]">
+                /0{idx + 1}
               </span>
-              <h3 className="mt-2 font-display text-lg font-medium text-[#0c1f30]">
+              <h3 className="mt-2.5 font-display text-lg font-bold text-[#FAFAFA]">
                 {item.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#415262]">
+              <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
                 {item.description}
               </p>
             </motion.div>

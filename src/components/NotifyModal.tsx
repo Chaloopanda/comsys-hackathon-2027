@@ -95,7 +95,7 @@ export function NotifyModal({ open, onClose }: NotifyModalProps) {
             })
           );
         } catch {
-          // Ignore storage errors in restricted modes
+          // Ignore storage errors
         }
         setUsedFallback(true);
       }
@@ -107,7 +107,7 @@ export function NotifyModal({ open, onClose }: NotifyModalProps) {
       setRole("Participant");
     } catch {
       setError(
-        `Submission failed. Please write directly to ${eventMeta.contactEmail}.`
+        `Submission failed. Please email directly at ${eventMeta.contactEmail}.`
       );
     } finally {
       setSubmitting(false);
@@ -129,58 +129,61 @@ export function NotifyModal({ open, onClose }: NotifyModalProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
             onClick={resetAndClose}
-            className="absolute inset-0 bg-[#0c1f30]/55 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/75 backdrop-blur-sm"
           />
 
           <motion.div
-            initial={{ opacity: 0, y: 10, scale: 0.98 }}
+            initial={{ opacity: 0, y: 12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 6, scale: 0.98 }}
+            exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.2, ease: EASE }}
-            className="relative z-10 w-full max-w-md rounded-2xl border border-[#0c1f30]/12 bg-white p-6 shadow-[0_16px_48px_rgba(12,31,48,0.18)] sm:p-8"
+            className="relative z-10 w-full max-w-md rounded-2xl border border-white/15 bg-[#111115] p-6 text-[#FAFAFA] shadow-2xl sm:p-8"
           >
             <button
               type="button"
               onClick={resetAndClose}
               aria-label="Close modal"
-              className="absolute top-5 right-5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#5d6e7e] transition-colors duration-150 hover:bg-[#eef2f6] hover:text-[#0c1f30]"
+              className="absolute top-5 right-5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/10 text-[#A1A1AA] hover:border-white/30 hover:text-white"
             >
-              <X className="h-4 w-4" strokeWidth={1.5} />
+              <X className="h-4 w-4" strokeWidth={1.75} />
             </button>
 
             {submitted ? (
               <div className="py-4 text-center">
-                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#eef2f6] text-[#15803d]">
-                  <Check className="h-5 w-5" strokeWidth={1.75} />
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#E0BE53] text-[#09090B]">
+                  <Check className="h-6 w-6" strokeWidth={2.5} />
                 </div>
                 <h3
                   id="notify-modal-title"
-                  className="mt-4 font-display text-2xl font-medium text-[#0c1f30]"
+                  className="mt-4 font-display text-2xl font-bold"
                 >
-                  Interest recorded
+                  Interest Recorded
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#415262]">
+                <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
                   {usedFallback
-                    ? "Saved locally in preview mode. Add a Formspree or Web3Forms endpoint in src/config/hackathon.ts to collect live submissions."
+                    ? "Saved locally in preview mode. Connect a Formspree or Web3Forms endpoint in src/config/hackathon.ts for live email collection."
                     : `Thank you. You will receive updates once dates, datasets, and registration open for ${eventMeta.name}.`}
                 </p>
                 <button
                   type="button"
                   onClick={resetAndClose}
-                  className="mt-6 h-11 w-full cursor-pointer rounded-lg bg-[#0c1f30] text-sm font-medium text-white transition-colors duration-150 hover:bg-[#0b5b8a]"
+                  className="mt-6 h-11 w-full cursor-pointer rounded-md bg-[#E0BE53] text-sm font-bold text-[#09090B] hover:bg-[#ECD073]"
                 >
                   Close
                 </button>
               </div>
             ) : (
               <div>
+                <p className="font-mono text-xs font-semibold text-[#E0BE53]">
+                  Launch Alerts
+                </p>
                 <h3
                   id="notify-modal-title"
-                  className="font-display text-2xl font-medium text-[#0c1f30]"
+                  className="mt-1 font-display text-2xl font-black tracking-[-0.02em]"
                 >
-                  Get launch alerts
+                  Get Notified for 2027
                 </h3>
-                <p className="mt-1.5 text-sm text-[#415262]">
+                <p className="mt-1.5 text-sm text-[#A1A1AA]">
                   Receive notices when the Track 01 dataset, Track 02 theme, and
                   registration open.
                 </p>
@@ -189,7 +192,7 @@ export function NotifyModal({ open, onClose }: NotifyModalProps) {
                   <div>
                     <label
                       htmlFor="notify-name"
-                      className="mb-1.5 block text-xs font-medium text-[#0c1f30]"
+                      className="mb-1.5 block font-mono text-xs text-[#C4C4CC]"
                     >
                       Full name
                     </label>
@@ -200,14 +203,14 @@ export function NotifyModal({ open, onClose }: NotifyModalProps) {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="h-10 w-full rounded-lg border border-[#0c1f30]/15 bg-white px-3 text-sm text-[#0c1f30] placeholder-[#8293a3] focus:border-[#0b5b8a] focus:outline-none focus:ring-2 focus:ring-[#0b5b8a]/20"
+                      className="h-10 w-full rounded-md border border-white/15 bg-[#09090B] px-3 text-sm text-[#FAFAFA] placeholder-[#52525B] focus:border-[#E0BE53] focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="notify-email"
-                      className="mb-1.5 block text-xs font-medium text-[#0c1f30]"
+                      className="mb-1.5 block font-mono text-xs text-[#C4C4CC]"
                     >
                       Email address
                     </label>
@@ -218,14 +221,14 @@ export function NotifyModal({ open, onClose }: NotifyModalProps) {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@institution.edu"
-                      className="h-10 w-full rounded-lg border border-[#0c1f30]/15 bg-white px-3 text-sm text-[#0c1f30] placeholder-[#8293a3] focus:border-[#0b5b8a] focus:outline-none focus:ring-2 focus:ring-[#0b5b8a]/20"
+                      className="h-10 w-full rounded-md border border-white/15 bg-[#09090B] px-3 text-sm text-[#FAFAFA] placeholder-[#52525B] focus:border-[#E0BE53] focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="notify-institution"
-                      className="mb-1.5 block text-xs font-medium text-[#0c1f30]"
+                      className="mb-1.5 block font-mono text-xs text-[#C4C4CC]"
                     >
                       Institution
                     </label>
@@ -236,12 +239,12 @@ export function NotifyModal({ open, onClose }: NotifyModalProps) {
                       value={institution}
                       onChange={(e) => setInstitution(e.target.value)}
                       placeholder="University or organization"
-                      className="h-10 w-full rounded-lg border border-[#0c1f30]/15 bg-white px-3 text-sm text-[#0c1f30] placeholder-[#8293a3] focus:border-[#0b5b8a] focus:outline-none focus:ring-2 focus:ring-[#0b5b8a]/20"
+                      className="h-10 w-full rounded-md border border-white/15 bg-[#09090B] px-3 text-sm text-[#FAFAFA] placeholder-[#52525B] focus:border-[#E0BE53] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <span className="mb-1.5 block text-xs font-medium text-[#0c1f30]">
+                    <span className="mb-1.5 block font-mono text-xs text-[#C4C4CC]">
                       Role
                     </span>
                     <div className="grid grid-cols-3 gap-2">
@@ -250,10 +253,10 @@ export function NotifyModal({ open, onClose }: NotifyModalProps) {
                           key={option}
                           type="button"
                           onClick={() => setRole(option)}
-                          className={`h-9 cursor-pointer rounded-lg border text-xs font-medium transition-colors duration-150 ${
+                          className={`h-9 cursor-pointer rounded-md border text-xs font-semibold transition-colors ${
                             role === option
-                              ? "border-[#0c1f30] bg-[#0c1f30] text-white"
-                              : "border-[#0c1f30]/12 bg-white text-[#415262] hover:bg-[#f6f8fa]"
+                              ? "border-[#E0BE53] bg-[#E0BE53] text-[#09090B]"
+                              : "border-white/15 bg-[#09090B] text-[#A1A1AA] hover:text-white"
                           }`}
                         >
                           {option}
@@ -265,7 +268,7 @@ export function NotifyModal({ open, onClose }: NotifyModalProps) {
                   {error && (
                     <p
                       role="alert"
-                      className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"
+                      className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300"
                     >
                       {error}
                     </p>
@@ -274,11 +277,11 @@ export function NotifyModal({ open, onClose }: NotifyModalProps) {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#0c1f30] text-sm font-medium text-white transition-colors duration-150 hover:bg-[#0b5b8a] disabled:opacity-70"
+                    className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#E0BE53] text-sm font-bold text-[#09090B] transition-colors hover:bg-[#ECD073] disabled:opacity-70"
                   >
                     {submitting ? (
                       <>
-                        <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} />
+                        <Loader2 className="h-4 w-4 animate-spin" />
                         Submitting
                       </>
                     ) : (

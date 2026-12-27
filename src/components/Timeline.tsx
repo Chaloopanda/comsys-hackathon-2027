@@ -11,49 +11,47 @@ export function Timeline() {
   return (
     <section
       id="timeline"
-      className="scroll-mt-24 border-y border-[#0c1f30]/8 bg-[#f6f8fa] py-20 sm:py-24"
+      className="scroll-mt-20 border-b border-white/10 bg-[#0C0C10] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeader
+              index="04"
               eyebrow="Schedule"
-              title="Competition stages"
-              description="Five structured milestones from registration through final evaluation. Exact dates will be published alongside the official launch notice."
+              title="Five stages to finale."
+              description="From team registration and dataset release to reproducible submission and live jury Q&A."
             />
           </div>
 
           <div className="lg:col-span-8">
-            <ol className="divide-y divide-[#0c1f30]/10 rounded-2xl border border-[#0c1f30]/10 bg-white">
+            <ol className="divide-y divide-white/10 rounded-2xl border border-white/12 bg-[#111115]">
               {timeline.map((item, idx) => (
                 <motion.li
                   key={item.phase}
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.35, delay: idx * 0.04, ease: EASE }}
-                  className="grid gap-3 p-6 sm:grid-cols-12 sm:gap-6 sm:p-7"
+                  className="grid gap-4 p-6 transition-colors hover:bg-white/[0.02] sm:grid-cols-12 sm:items-start sm:gap-6 sm:p-7"
                 >
                   <div className="sm:col-span-3">
-                    <div className="font-mono text-xs tabular-nums text-[#5d6e7e]">
-                      {item.phase}
+                    <div className="font-display text-2xl font-black tabular-nums text-[#E0BE53]">
+                      0{idx + 1}
                     </div>
-                    <div className="mt-1 font-mono text-xs font-medium tabular-nums text-[#0b5b8a]">
+                    <div className="mt-1 font-mono text-xs text-[#8B8B96]">
                       {item.dateLabel}
                     </div>
                   </div>
                   <div className="sm:col-span-9">
-                    <h3 className="font-display text-xl font-medium text-[#0c1f30]">
+                    <h3 className="font-display text-xl font-bold text-[#FAFAFA]">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#415262]">
+                    <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
                       {item.description}
                     </p>
-                    <p className="mt-3 text-xs text-[#5d6e7e]">
-                      Deliverable:{" "}
-                      <span className="font-medium text-[#0f1d2a]">
-                        {item.deliverable}
-                      </span>
+                    <p className="mt-3 font-mono text-xs text-[#2B8FD4]">
+                      Deliverable → {item.deliverable}
                     </p>
                   </div>
                 </motion.li>

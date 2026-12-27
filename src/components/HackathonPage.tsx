@@ -4,8 +4,8 @@ import React, { useState } from "react";
 import { MotionConfig } from "framer-motion";
 import { Navbar } from "./Navbar";
 import { Hero } from "./Hero";
-import { About } from "./About";
 import { Tracks } from "./Tracks";
+import { About } from "./About";
 import { Legacy } from "./Legacy";
 import { Timeline } from "./Timeline";
 import { Prizes } from "./Prizes";
@@ -21,13 +21,13 @@ export function HackathonPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#f6f8fa] text-[#0f1d2a]">
+      <div className="relative min-h-screen bg-[#09090B] text-[#FAFAFA]">
         <Navbar onOpenNotify={() => setNotifyOpen(true)} />
 
         <main>
           <Hero onOpenNotify={() => setNotifyOpen(true)} />
-          <About />
           <Tracks />
+          <About />
           <Legacy />
           <Timeline />
           <Prizes />

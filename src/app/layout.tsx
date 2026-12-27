@@ -1,32 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Inter, JetBrains_Mono } from "next/font/google";
+import { Outfit, JetBrains_Mono } from "next/font/google";
 import { eventMeta } from "@/config/hackathon";
 import "./globals.css";
 
-const newsreader = Newsreader({
+const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-outfit",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0c1f30",
-  colorScheme: "light",
+  themeColor: "#09090B",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
 };
@@ -75,9 +68,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      className={`${outfit.variable} ${jetbrainsMono.variable} dark scroll-smooth`}
     >
-      <body className="min-h-screen bg-[#f6f8fa] font-sans text-[#0f1d2a] antialiased selection:bg-[#0b5b8a]/15 selection:text-[#0c1f30]">
+      <body className="min-h-screen bg-[#09090B] font-sans text-[#FAFAFA] antialiased selection:bg-[#E0BE53] selection:text-[#09090B]">
         {children}
       </body>
     </html>

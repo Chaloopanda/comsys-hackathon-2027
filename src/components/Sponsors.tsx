@@ -20,12 +20,16 @@ export function Sponsors() {
   )}`;
 
   return (
-    <section id="sponsors" className="scroll-mt-24 bg-white py-20 sm:py-24">
+    <section
+      id="sponsors"
+      className="scroll-mt-20 border-b border-white/10 bg-[#09090B] py-20 sm:py-28"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Sponsors and partners"
-          title="Partner with COMSYS Educational Trust"
-          description="Industry partners, research labs, cloud providers, and academic chapters are invited to support the 2027 edition."
+          index="07"
+          eyebrow="Sponsors & Partners"
+          title="Back the 2027 cohort."
+          description="Industry partners, research labs, GPU providers, and academic chapters are invited to collaborate."
         />
 
         {revealed ? (
@@ -36,35 +40,36 @@ export function Sponsors() {
                 href={sponsor.websiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-card-interactive flex flex-col rounded-2xl p-6"
+                className="stage-panel-hover flex flex-col rounded-2xl p-6"
               >
-                <span className="font-mono text-xs text-[#5d6e7e]">
+                <span className="font-mono text-xs text-[#E0BE53]">
                   {sponsor.tier}
                 </span>
-                <h3 className="mt-3 font-display text-xl font-medium text-[#0c1f30]">
+                <h3 className="mt-3 font-display text-xl font-bold text-[#FAFAFA]">
                   {sponsor.name}
                 </h3>
-                <p className="mt-1 text-sm text-[#415262]">{sponsor.tagline}</p>
+                <p className="mt-1 text-sm text-[#A1A1AA]">{sponsor.tagline}</p>
               </a>
             ))}
           </div>
         ) : (
-          <div className="mt-12 grid gap-8 border-t border-[#0c1f30]/10 pt-10 lg:grid-cols-3">
+          <div className="mt-12 grid gap-6 border-t border-white/10 pt-10 lg:grid-cols-3">
             {sponsorTiers.map((item, idx) => (
               <motion.div
                 key={item.tier}
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.35, delay: idx * 0.04, ease: EASE }}
+                transition={{ duration: 0.35, delay: idx * 0.05, ease: EASE }}
+                className="stage-panel rounded-2xl p-6"
               >
-                <span className="font-mono text-xs text-[#5d6e7e]">
-                  Open tier
+                <span className="font-mono text-xs text-[#E0BE53]">
+                  Open Tier · 2027
                 </span>
-                <h3 className="mt-2 font-display text-xl font-medium text-[#0c1f30]">
+                <h3 className="mt-2 font-display text-xl font-bold text-[#FAFAFA]">
                   {item.tier}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#415262]">
+                <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
                   {item.description}
                 </p>
               </motion.div>
@@ -72,30 +77,31 @@ export function Sponsors() {
           </div>
         )}
 
+        {/* High-impact Gold callout band */}
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.4, ease: EASE }}
-          className="mt-12 flex flex-col gap-6 rounded-2xl bg-[#0c1f30] p-8 text-white lg:flex-row lg:items-center lg:justify-between lg:p-10"
+          transition={{ duration: 0.45, ease: EASE }}
+          className="mt-12 flex flex-col gap-6 rounded-2xl bg-[#E0BE53] p-8 text-[#09090B] lg:flex-row lg:items-center lg:justify-between lg:p-12"
         >
           <div className="max-w-2xl">
-            <h3 className="font-display text-2xl font-normal tracking-[-0.015em] sm:text-3xl">
+            <h3 className="font-display text-3xl font-black tracking-[-0.03em] sm:text-4xl">
               Sponsor COMSYS Hackathon 2027
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#b8c4cf] sm:text-base">
+            <p className="mt-3 text-base font-medium leading-relaxed text-[#09090B]/80">
               Support student research, provide GPU or cloud credits, or partner on
-              the upcoming track announcement.
+              the upcoming Track 02 announcement.
             </p>
           </div>
 
           <div className="flex flex-wrap gap-3">
             <a
               href={sponsorMailto}
-              className="inline-flex h-11 items-center gap-2 rounded-lg bg-white px-5 text-sm font-medium text-[#0c1f30] transition-colors duration-150 hover:bg-[#eef2f6]"
+              className="inline-flex h-12 items-center gap-2 rounded-md bg-[#09090B] px-6 text-sm font-bold text-[#FAFAFA] transition-colors hover:bg-[#1E1E24]"
             >
-              <Mail className="h-4 w-4" strokeWidth={1.5} />
-              Email the trust
+              <Mail className="h-4 w-4 text-[#E0BE53]" strokeWidth={1.75} />
+              Email the Trust
             </a>
             <a
               href={
@@ -106,11 +112,11 @@ export function Sponsors() {
               }
               target={eventMeta.sponsorProspectusUrl ? "_blank" : undefined}
               rel={eventMeta.sponsorProspectusUrl ? "noopener noreferrer" : undefined}
-              className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/25 px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-white/10"
+              className="inline-flex h-12 items-center gap-2 rounded-md border-2 border-[#09090B] px-6 text-sm font-bold text-[#09090B] transition-colors hover:bg-[#09090B]/10"
             >
-              {eventMeta.sponsorProspectusUrl ? "View prospectus" : "Request prospectus"}
+              {eventMeta.sponsorProspectusUrl ? "View Prospectus" : "Request Prospectus"}
               {eventMeta.sponsorProspectusUrl && (
-                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+                <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
               )}
             </a>
           </div>

@@ -12,16 +12,20 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="scroll-mt-24 bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="faq"
+      className="scroll-mt-20 border-b border-white/10 bg-[#09090B] py-20 sm:py-28"
+    >
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
+          index="09"
           eyebrow="FAQ"
-          title="Frequently asked questions"
-          description="Details on the ML/DL dehaze-to-classify track, Track 02, schedules, eligibility, and official trust channels."
+          title="Direct answers."
+          description="Key details on Track 01, Track 02, schedules, eligibility, and official trust channels."
           align="center"
         />
 
-        <div className="mt-12 divide-y divide-[#0c1f30]/10 border-y border-[#0c1f30]/10">
+        <div className="mt-14 divide-y divide-white/10 border-y border-white/10">
           {faqs.map((item, idx) => {
             const isOpen = openIndex === idx;
             const panelId = `faq-panel-${idx}`;
@@ -35,16 +39,21 @@ export function FAQ() {
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
-                  className="flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left transition-colors duration-150 hover:text-[#0b5b8a] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0b5b8a]"
+                  className="flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left transition-colors hover:text-[#E0BE53] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E0BE53]"
                 >
-                  <span className="font-display text-lg font-medium text-[#0c1f30]">
-                    {item.question}
+                  <span className="flex items-baseline gap-4">
+                    <span className="font-mono text-xs font-bold tabular-nums text-[#E0BE53]">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="font-display text-lg font-bold text-[#FAFAFA] sm:text-xl">
+                      {item.question}
+                    </span>
                   </span>
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center text-[#5d6e7e]">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-white/15 text-[#E0BE53]">
                     {isOpen ? (
-                      <Minus className="h-4 w-4" strokeWidth={1.5} />
+                      <Minus className="h-4 w-4" strokeWidth={2} />
                     ) : (
-                      <Plus className="h-4 w-4" strokeWidth={1.5} />
+                      <Plus className="h-4 w-4" strokeWidth={2} />
                     )}
                   </span>
                 </button>
@@ -61,7 +70,7 @@ export function FAQ() {
                       transition={{ duration: 0.22, ease: EASE }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-5 pr-8 text-sm leading-relaxed text-[#415262]">
+                      <p className="pb-6 pl-9 pr-10 text-sm leading-relaxed text-[#A1A1AA]">
                         {item.answer}
                       </p>
                     </motion.div>

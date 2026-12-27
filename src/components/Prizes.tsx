@@ -25,20 +25,24 @@ export function Prizes() {
   };
 
   return (
-    <section id="prizes" className="scroll-mt-24 bg-white py-20 sm:py-24">
+    <section
+      id="prizes"
+      className="scroll-mt-20 border-b border-white/10 bg-[#09090B] py-20 sm:py-28"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Awards and certificates"
-          title="Recognition for standout teams"
+          index="05"
+          eyebrow="Awards & Recognition"
+          title="Built for standout engineering."
           description={
             revealed
-              ? "Awards, citations, and verified certificates issued under the COMSYS Educational Trust banner."
-              : "Exact prize pool figures are pending confirmation and will be published before registration opens."
+              ? "Awards, citations, and official certificates under the COMSYS Educational Trust banner."
+              : "Exact prize pool figures are pending approval and will be published before registration opens."
           }
           align="center"
         />
 
-        <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-3">
+        <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-3">
           {podiumOrder.map((tier, idx) => {
             const Icon = getIcon(tier.rank);
             const isChampion = tier.rank === 1;
@@ -46,26 +50,26 @@ export function Prizes() {
             return (
               <motion.div
                 key={tier.id}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4, delay: idx * 0.05, ease: EASE }}
-                className={`flex flex-col rounded-2xl p-6 sm:p-8 ${
+                transition={{ duration: 0.4, delay: idx * 0.06, ease: EASE }}
+                className={`flex flex-col rounded-2xl p-7 sm:p-8 ${
                   isChampion
-                    ? "order-first border border-[#0c1f30] bg-[#0c1f30] text-white lg:order-none"
-                    : "editorial-card"
+                    ? "order-first border-2 border-[#E0BE53] bg-[#E0BE53] text-[#09090B] lg:order-none lg:-my-3"
+                    : "stage-panel text-[#FAFAFA]"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <Icon
-                    className={`h-5 w-5 ${
-                      isChampion ? "text-[#d4b457]" : "text-[#5d6e7e]"
+                    className={`h-6 w-6 ${
+                      isChampion ? "text-[#09090B]" : "text-[#E0BE53]"
                     }`}
-                    strokeWidth={1.5}
+                    strokeWidth={1.75}
                   />
                   <span
-                    className={`font-mono text-xs tabular-nums ${
-                      isChampion ? "text-[#b8c4cf]" : "text-[#5d6e7e]"
+                    className={`font-display text-3xl font-black tabular-nums ${
+                      isChampion ? "text-[#09090B]/30" : "text-white/15"
                     }`}
                   >
                     0{tier.rank}
@@ -73,48 +77,38 @@ export function Prizes() {
                 </div>
 
                 <p
-                  className={`mt-5 text-xs font-medium ${
-                    isChampion ? "text-[#d4b457]" : "text-[#0b5b8a]"
+                  className={`mt-5 font-mono text-xs font-semibold ${
+                    isChampion ? "text-[#09090B]/75" : "text-[#E0BE53]"
                   }`}
                 >
                   {tier.label}
                 </p>
-                <h3
-                  className={`mt-1 font-display text-2xl font-medium ${
-                    isChampion ? "text-white" : "text-[#0c1f30]"
-                  }`}
-                >
+                <h3 className="mt-1 font-display text-3xl font-black tracking-[-0.02em]">
                   {tier.title}
                 </h3>
 
                 <div
                   className={`mt-6 border-y py-4 ${
-                    isChampion
-                      ? "border-white/15"
-                      : "border-[#0c1f30]/10"
+                    isChampion ? "border-[#09090B]/20" : "border-white/10"
                   }`}
                 >
-                  <div
-                    className={`font-mono text-xl font-medium tabular-nums ${
-                      isChampion ? "text-white" : "text-[#0c1f30]"
-                    }`}
-                  >
-                    {revealed ? tier.amount : "Prize pool pending"}
+                  <div className="font-mono text-xl font-bold tabular-nums">
+                    {revealed ? tier.amount : "Prize Pool Pending"}
                   </div>
                 </div>
 
                 <ul
-                  className={`mt-6 space-y-3 text-sm ${
-                    isChampion ? "text-[#dce4ec]" : "text-[#415262]"
+                  className={`mt-6 space-y-3 text-sm font-medium ${
+                    isChampion ? "text-[#09090B]/90" : "text-[#C4C4CC]"
                   }`}
                 >
                   {tier.perks.map((perk) => (
                     <li key={perk} className="flex items-start gap-2.5">
                       <Check
                         className={`mt-0.5 h-4 w-4 shrink-0 ${
-                          isChampion ? "text-[#d4b457]" : "text-[#15803d]"
+                          isChampion ? "text-[#09090B]" : "text-[#E0BE53]"
                         }`}
-                        strokeWidth={1.5}
+                        strokeWidth={2}
                       />
                       <span>{perk}</span>
                     </li>
@@ -125,13 +119,13 @@ export function Prizes() {
           })}
         </div>
 
-        <div className="mt-12 grid gap-8 border-t border-[#0c1f30]/10 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-8 border-t border-white/10 pt-10 sm:grid-cols-2 lg:grid-cols-4">
           {specialAwards.map((award) => (
             <div key={award.title}>
-              <h4 className="font-display text-base font-medium text-[#0c1f30]">
+              <h4 className="font-display text-base font-bold text-[#FAFAFA]">
                 {award.title}
               </h4>
-              <p className="mt-2 text-sm leading-relaxed text-[#415262]">
+              <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
                 {award.description}
               </p>
             </div>
