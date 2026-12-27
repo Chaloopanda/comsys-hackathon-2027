@@ -11,6 +11,8 @@ interface SectionHeaderProps {
   className?: string;
 }
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 export function SectionHeader({
   eyebrow,
   title,
@@ -22,28 +24,18 @@ export function SectionHeader({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
+      initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.4, ease: EASE }}
       className={`${isCenter ? "mx-auto max-w-2xl text-center" : "max-w-2xl"} ${className}`}
     >
-      <div
-        className={`mb-2.5 flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#026191] ${
-          isCenter ? "justify-center" : ""
-        }`}
-      >
-        <span className="h-[2px] w-6 bg-[#e0be53]" aria-hidden="true" />
-        {eyebrow}
-        {isCenter && (
-          <span className="h-[2px] w-6 bg-[#e0be53]" aria-hidden="true" />
-        )}
-      </div>
-      <h2 className="font-display text-2xl font-bold tracking-tight text-[#011523] sm:text-3xl lg:text-[2.2rem] lg:leading-[1.2]">
+      <p className="text-xs font-medium text-[#0b5b8a]">{eyebrow}</p>
+      <h2 className="mt-2 font-display text-3xl font-normal leading-[1.15] tracking-[-0.02em] text-[#0c1f30] sm:text-4xl">
         {title}
       </h2>
       {description && (
-        <p className="mt-3.5 text-[15px] leading-relaxed text-[#475569] sm:text-base">
+        <p className="mt-4 text-base leading-relaxed text-[#415262]">
           {description}
         </p>
       )}

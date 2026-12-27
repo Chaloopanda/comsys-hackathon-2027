@@ -1,74 +1,86 @@
 @import "tailwindcss";
 
+/*
+ * COMSYS Hackathon 2027 — Editorial Ink Design System
+ * Synthesized from imported skills:
+ * - editorial-design & refined-design (bergside/awesome-design-skills)
+ * - unslop (heydamir/unslop, CC BY 4.0)
+ */
+
 @theme inline {
-  --color-navy: #011523;
-  --color-navy-soft: #062840;
-  --color-comsys-blue: #0088cc;
-  --color-comsys-blue-dark: #026191;
-  --color-comsys-sky: #f2f8f9;
-  --color-comsys-gold: #e0be53;
-  --color-comsys-gold-dark: #b49843;
+  --color-ink: #0c1f30;
+  --color-ink-secondary: #415262;
+  --color-ink-muted: #5d6e7e;
+  --color-canvas: #f6f8fa;
+  --color-surface: #ffffff;
+  --color-raised: #eef2f6;
+  --color-accent: #0b5b8a;
+  --color-accent-hover: #084468;
+  --color-brass: #9a7a22;
+  --color-brass-soft: #d4b457;
+  --color-positive: #15803d;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-merriweather), Georgia, Cambria, serif;
+  --font-serif: var(--font-newsreader), Georgia, Cambria, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
   color-scheme: light;
-  --comsys-navy: #011523;
-  --comsys-blue: #0088cc;
-  --comsys-blue-dark: #026191;
-  --comsys-gold: #e0be53;
-  --comsys-gold-dark: #9c7f28;
-  --comsys-sky: #f2f8f9;
+  --hairline: rgba(12, 31, 48, 0.09);
+  --hairline-strong: rgba(12, 31, 48, 0.16);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #ffffff;
+  background-color: #f6f8fa;
 }
 
 body {
-  background-color: #ffffff;
-  color: #1f2937;
+  background-color: #f6f8fa;
+  color: #0f1d2a;
   overflow-x: hidden;
-}
-
-/* Subtle institutional grid overlay for deep navy hero/footer bands */
-.bg-navy-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-.academic-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 2px rgba(1, 21, 35, 0.04);
-  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
-}
-
-.academic-card-hover:hover {
-  border-color: #0088cc;
-  box-shadow: 0 10px 28px -14px rgba(1, 21, 35, 0.22);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 .font-display {
-  font-family: var(--font-merriweather), Georgia, Cambria, serif;
+  font-family: var(--font-newsreader), Georgia, Cambria, serif;
+}
+
+.editorial-card {
+  background-color: #ffffff;
+  border: 1px solid var(--hairline);
+  box-shadow: 0 1px 2px rgba(12, 31, 48, 0.04);
+}
+
+.editorial-card-interactive {
+  background-color: #ffffff;
+  border: 1px solid var(--hairline);
+  box-shadow: 0 1px 2px rgba(12, 31, 48, 0.04);
+  transition: border-color 160ms var(--ease-editorial),
+    box-shadow 160ms var(--ease-editorial);
+}
+
+.editorial-card-interactive:hover {
+  border-color: rgba(11, 91, 138, 0.32);
+  box-shadow: 0 8px 24px -12px rgba(12, 31, 48, 0.12);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 ::-webkit-scrollbar {
-  width: 9px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f6f8fa;
 }
 ::-webkit-scrollbar-thumb {
-  background: #94a3b8;
+  background: rgba(12, 31, 48, 0.22);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #026191;
+  background: rgba(11, 91, 138, 0.48);
 }

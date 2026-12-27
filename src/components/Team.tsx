@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, UserCheck, Users } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   featureFlags,
   teamMembers,
@@ -10,40 +10,41 @@ import {
 } from "@/config/hackathon";
 import { SectionHeader } from "./SectionHeader";
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 export function Team() {
   const showJury = featureFlags.juryRevealed && teamMembers.length > 0;
 
   return (
     <section
       id="team"
-      className="scroll-mt-28 border-y border-slate-200 bg-[#f2f8f9] py-16 sm:py-24"
+      className="scroll-mt-24 border-y border-[#0c1f30]/8 bg-[#f6f8fa] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Leadership & Jury"
-          title="Guided by COMSYS Educational Trust."
-          description="Official trustees of the COMSYS Educational Trust (sourced from comsystrust.org). The 2027 hackathon organizing committee, problem-setters, and jury roster will be announced shortly."
+          eyebrow="Trust leadership"
+          title="Guided by COMSYS Educational Trust"
+          description="Trustees publicly listed on comsystrust.org. The 2027 problem-setters, mentors, and jury panel will be added once confirmed."
           align="center"
         />
 
-        {/* Verified Trust Leadership Grid */}
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {trustLeadership.map((leader, idx) => (
             <motion.div
               key={leader.name}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.35, delay: idx * 0.04 }}
-              className="academic-card flex flex-col rounded-xl p-5"
+              transition={{ duration: 0.35, delay: idx * 0.03, ease: EASE }}
+              className="editorial-card flex flex-col rounded-xl p-5"
             >
-              <span className="inline-flex w-fit rounded bg-[#011523] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#e0be53]">
+              <span className="text-xs font-medium text-[#0b5b8a]">
                 {leader.role}
               </span>
-              <h3 className="mt-3 font-display text-base font-bold text-[#011523]">
+              <h3 className="mt-2 font-display text-lg font-medium text-[#0c1f30]">
                 {leader.name}
               </h3>
-              <p className="mt-1 flex-1 text-xs text-slate-500">
+              <p className="mt-1 flex-1 text-xs text-[#5d6e7e]">
                 {leader.affiliation}
               </p>
               {leader.profileUrl && (
@@ -51,61 +52,57 @@ export function Team() {
                   href={leader.profileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#026191] hover:underline"
+                  className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[#415262] transition-colors duration-150 hover:text-[#0b5b8a]"
                 >
-                  Trust Profile
-                  <ExternalLink className="h-3 w-3" />
+                  Profile
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </a>
               )}
             </motion.div>
           ))}
 
-          {/* 8th slot: 2027 Hackathon Committee Status */}
-          <div className="flex flex-col justify-between rounded-xl border border-dashed border-[#026191]/40 bg-white/80 p-5">
+          <div className="flex flex-col justify-between rounded-xl border border-dashed border-[#0c1f30]/20 bg-white/70 p-5">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded bg-sky-50 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#026191] ring-1 ring-sky-200">
-                <Users className="h-3 w-3" />
-                2027 Edition
+              <span className="text-xs font-medium text-[#9a7a22]">
+                2027 edition
               </span>
-              <h3 className="mt-3 font-display text-base font-bold text-[#011523]">
-                Problem-Setters &amp; Jury
+              <h3 className="mt-2 font-display text-lg font-medium text-[#0c1f30]">
+                Problem-setters and jury
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                Student coordinators, mentors, and judges for COMSYS Hackathon 2027 will
-                be listed here once confirmed.
+              <p className="mt-1 text-xs leading-relaxed text-[#5d6e7e]">
+                Organizing leads, reviewers, and mentors will be listed here when
+                confirmed.
               </p>
             </div>
-            <span className="mt-3 font-mono text-[11px] font-semibold text-amber-800">
-              Announcing Soon
+            <span className="mt-4 font-mono text-xs text-[#5d6e7e]">
+              Announcing soon
             </span>
           </div>
         </div>
 
-        {/* Optional full 2027 Jury Roster when revealed */}
         {showJury && (
           <div className="mt-12">
-            <h3 className="mb-5 text-center font-display text-xl font-bold text-[#011523]">
-              2027 Organizing Committee, Mentors &amp; Jury
+            <h3 className="mb-6 text-center font-display text-2xl font-medium text-[#0c1f30]">
+              2027 committee and jury
             </h3>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {teamMembers.map((member) => (
                 <div
                   key={`${member.name}-${member.role}`}
-                  className="academic-card rounded-xl p-5"
+                  className="editorial-card rounded-xl p-5"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#f2f8f9] text-[#026191]">
-                      <UserCheck className="h-4 w-4" />
-                    </span>
-                    <span className="font-mono text-[10px] uppercase text-slate-500">
-                      {member.category}
-                    </span>
-                  </div>
-                  <h4 className="mt-3 font-display text-base font-bold text-[#011523]">
+                  <span className="text-xs text-[#5d6e7e]">
+                    {member.category}
+                  </span>
+                  <h4 className="mt-2 font-display text-base font-medium text-[#0c1f30]">
                     {member.name}
                   </h4>
-                  <p className="text-xs font-semibold text-[#026191]">{member.role}</p>
-                  <p className="mt-1 text-xs text-slate-500">{member.affiliation}</p>
+                  <p className="mt-0.5 text-xs font-medium text-[#0b5b8a]">
+                    {member.role}
+                  </p>
+                  <p className="mt-1 text-xs text-[#5d6e7e]">
+                    {member.affiliation}
+                  </p>
                 </div>
               ))}
             </div>

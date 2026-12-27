@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Bell, CheckCircle2, Loader2, X } from "lucide-react";
+import { Check, Loader2, X } from "lucide-react";
 import { eventMeta } from "@/config/hackathon";
 
 interface NotifyModalProps {
@@ -11,6 +11,8 @@ interface NotifyModalProps {
 }
 
 type RoleOption = "Participant" | "Mentor" | "Sponsor";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function NotifyModal({ open, onClose }: NotifyModalProps) {
   const [name, setName] = useState("");
@@ -37,7 +39,7 @@ export function NotifyModal({ open, onClose }: NotifyModalProps) {
       setSubmitted(false);
       setError(null);
       setUsedFallback(false);
-    }, 220);
+    }, 200);
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -80,7 +82,7 @@ export function NotifyModal({ open, onClose }: NotifyModalProps) {
         if (!res.ok) throw new Error("Endpoint error");
         setUsedFallback(false);
       } else {
-        await new Promise((resolve) => window.setTimeout(resolve, 400));
+        await new Promise((resolve) => window.setTimeout(resolve, 350));
         try {
           localStorage.setItem(
             "comsys-2027-notify-interest",
@@ -93,7 +95,7 @@ export function NotifyModal({ open, onClose }: NotifyModalProps) {
             })
           );
         } catch {
-          // Ignore private-mode storage errors
+          // Ignore storage errors in restricted modes
         }
         setUsedFallback(true);
       }
@@ -105,7 +107,7 @@ export function NotifyModal({ open, onClose }: NotifyModalProps) {
       setRole("Participant");
     } catch {
       setError(
-        `Submission failed. Please email us directly at ${eventMeta.contactEmail}.`
+        `Submission failed. Please write directly to ${eventMeta.contactEmail}.`
       );
     } finally {
       setSubmitting(false);
@@ -125,174 +127,167 @@ export function NotifyModal({ open, onClose }: NotifyModalProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
             onClick={resetAndClose}
-            className="absolute inset-0 bg-[#011523]/75 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#0c1f30]/55 backdrop-blur-sm"
           />
 
           <motion.div
-            initial={{ opacity: 0, y: 16, scale: 0.97 }}
+            initial={{ opacity: 0, y: 10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.97 }}
-            transition={{ duration: 0.22 }}
-            className="relative z-10 w-full max-w-md overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl"
+            exit={{ opacity: 0, y: 6, scale: 0.98 }}
+            transition={{ duration: 0.2, ease: EASE }}
+            className="relative z-10 w-full max-w-md rounded-2xl border border-[#0c1f30]/12 bg-white p-6 shadow-[0_16px_48px_rgba(12,31,48,0.18)] sm:p-8"
           >
-            <div className="flex items-center justify-between border-b-2 border-[#e0be53] bg-[#011523] px-6 py-4 text-white">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em]">
-                <Bell className="h-4 w-4 text-[#e0be53]" />
-                COMSYS 2027 Alerts
+            <button
+              type="button"
+              onClick={resetAndClose}
+              aria-label="Close modal"
+              className="absolute top-5 right-5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#5d6e7e] transition-colors duration-150 hover:bg-[#eef2f6] hover:text-[#0c1f30]"
+            >
+              <X className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+
+            {submitted ? (
+              <div className="py-4 text-center">
+                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#eef2f6] text-[#15803d]">
+                  <Check className="h-5 w-5" strokeWidth={1.75} />
+                </div>
+                <h3
+                  id="notify-modal-title"
+                  className="mt-4 font-display text-2xl font-medium text-[#0c1f30]"
+                >
+                  Interest recorded
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#415262]">
+                  {usedFallback
+                    ? "Saved locally in preview mode. Add a Formspree or Web3Forms endpoint in src/config/hackathon.ts to collect live submissions."
+                    : `Thank you. You will receive updates once dates, datasets, and registration open for ${eventMeta.name}.`}
+                </p>
+                <button
+                  type="button"
+                  onClick={resetAndClose}
+                  className="mt-6 h-11 w-full cursor-pointer rounded-lg bg-[#0c1f30] text-sm font-medium text-white transition-colors duration-150 hover:bg-[#0b5b8a]"
+                >
+                  Close
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={resetAndClose}
-                aria-label="Close modal"
-                className="cursor-pointer rounded p-1 text-slate-300 hover:bg-white/10 hover:text-white"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
+            ) : (
+              <div>
+                <h3
+                  id="notify-modal-title"
+                  className="font-display text-2xl font-medium text-[#0c1f30]"
+                >
+                  Get launch alerts
+                </h3>
+                <p className="mt-1.5 text-sm text-[#415262]">
+                  Receive notices when the Track 01 dataset, Track 02 theme, and
+                  registration open.
+                </p>
 
-            <div className="p-6">
-              {submitted ? (
-                <div className="py-4 text-center">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200">
-                    <CheckCircle2 className="h-6 w-6" />
-                  </div>
-                  <h3
-                    id="notify-modal-title"
-                    className="mt-4 font-display text-xl font-bold text-[#011523]"
-                  >
-                    Interest Recorded
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#475569]">
-                    {usedFallback
-                      ? "Saved locally in preview mode. Connect a Formspree/Web3Forms endpoint in src/config/hackathon.ts to collect live email registrations."
-                      : `Thank you! You'll be notified once official dates, datasets, and registration open for ${eventMeta.name}.`}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={resetAndClose}
-                    className="mt-6 w-full cursor-pointer rounded-md bg-[#011523] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#026191]"
-                  >
-                    Return to Page
-                  </button>
-                </div>
-              ) : (
-                <div>
-                  <h3
-                    id="notify-modal-title"
-                    className="font-display text-xl font-bold text-[#011523]"
-                  >
-                    Get Notified for Launch
-                  </h3>
-                  <p className="mt-1 text-sm text-[#475569]">
-                    Receive updates on Track 01 dataset release, Track 02 announcement, and
-                    official registration.
-                  </p>
-
-                  <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
-                    <div>
-                      <label
-                        htmlFor="notify-name"
-                        className="mb-1 block text-xs font-semibold text-[#011523]"
-                      >
-                        Full Name
-                      </label>
-                      <input
-                        id="notify-name"
-                        type="text"
-                        required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Your full name"
-                        className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm text-[#011523] placeholder-slate-400 focus:border-[#026191] focus:outline-none focus:ring-1 focus:ring-[#026191]"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="notify-email"
-                        className="mb-1 block text-xs font-semibold text-[#011523]"
-                      >
-                        Email Address
-                      </label>
-                      <input
-                        id="notify-email"
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@institution.edu"
-                        className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm text-[#011523] placeholder-slate-400 focus:border-[#026191] focus:outline-none focus:ring-1 focus:ring-[#026191]"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="notify-institution"
-                        className="mb-1 block text-xs font-semibold text-[#011523]"
-                      >
-                        Institution / Organization
-                      </label>
-                      <input
-                        id="notify-institution"
-                        type="text"
-                        required
-                        value={institution}
-                        onChange={(e) => setInstitution(e.target.value)}
-                        placeholder="University or Organization"
-                        className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm text-[#011523] placeholder-slate-400 focus:border-[#026191] focus:outline-none focus:ring-1 focus:ring-[#026191]"
-                      />
-                    </div>
-
-                    <div>
-                      <span className="mb-1.5 block text-xs font-semibold text-[#011523]">
-                        Role
-                      </span>
-                      <div className="grid grid-cols-3 gap-2">
-                        {(["Participant", "Mentor", "Sponsor"] as const).map((option) => (
-                          <button
-                            key={option}
-                            type="button"
-                            onClick={() => setRole(option)}
-                            className={`cursor-pointer rounded-md border py-2 text-xs font-semibold transition-colors ${
-                              role === option
-                                ? "border-[#011523] bg-[#011523] text-[#e0be53]"
-                                : "border-slate-300 bg-white text-slate-600 hover:bg-slate-50"
-                            }`}
-                          >
-                            {option}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {error && (
-                      <p
-                        role="alert"
-                        className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"
-                      >
-                        {error}
-                      </p>
-                    )}
-
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#026191] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#011523] disabled:opacity-70"
+                <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+                  <div>
+                    <label
+                      htmlFor="notify-name"
+                      className="mb-1.5 block text-xs font-medium text-[#0c1f30]"
                     >
-                      {submitting ? (
-                        <>
-                          <Loader2 className="h-4 w-4 animate-spin" />
-                          Submitting...
-                        </>
-                      ) : (
-                        "Subscribe for Launch Alerts"
-                      )}
-                    </button>
-                  </form>
-                </div>
-              )}
-            </div>
+                      Full name
+                    </label>
+                    <input
+                      id="notify-name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Your name"
+                      className="h-10 w-full rounded-lg border border-[#0c1f30]/15 bg-white px-3 text-sm text-[#0c1f30] placeholder-[#8293a3] focus:border-[#0b5b8a] focus:outline-none focus:ring-2 focus:ring-[#0b5b8a]/20"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="notify-email"
+                      className="mb-1.5 block text-xs font-medium text-[#0c1f30]"
+                    >
+                      Email address
+                    </label>
+                    <input
+                      id="notify-email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@institution.edu"
+                      className="h-10 w-full rounded-lg border border-[#0c1f30]/15 bg-white px-3 text-sm text-[#0c1f30] placeholder-[#8293a3] focus:border-[#0b5b8a] focus:outline-none focus:ring-2 focus:ring-[#0b5b8a]/20"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="notify-institution"
+                      className="mb-1.5 block text-xs font-medium text-[#0c1f30]"
+                    >
+                      Institution
+                    </label>
+                    <input
+                      id="notify-institution"
+                      type="text"
+                      required
+                      value={institution}
+                      onChange={(e) => setInstitution(e.target.value)}
+                      placeholder="University or organization"
+                      className="h-10 w-full rounded-lg border border-[#0c1f30]/15 bg-white px-3 text-sm text-[#0c1f30] placeholder-[#8293a3] focus:border-[#0b5b8a] focus:outline-none focus:ring-2 focus:ring-[#0b5b8a]/20"
+                    />
+                  </div>
+
+                  <div>
+                    <span className="mb-1.5 block text-xs font-medium text-[#0c1f30]">
+                      Role
+                    </span>
+                    <div className="grid grid-cols-3 gap-2">
+                      {(["Participant", "Mentor", "Sponsor"] as const).map((option) => (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => setRole(option)}
+                          className={`h-9 cursor-pointer rounded-lg border text-xs font-medium transition-colors duration-150 ${
+                            role === option
+                              ? "border-[#0c1f30] bg-[#0c1f30] text-white"
+                              : "border-[#0c1f30]/12 bg-white text-[#415262] hover:bg-[#f6f8fa]"
+                          }`}
+                        >
+                          {option}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {error && (
+                    <p
+                      role="alert"
+                      className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"
+                    >
+                      {error}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#0c1f30] text-sm font-medium text-white transition-colors duration-150 hover:bg-[#0b5b8a] disabled:opacity-70"
+                  >
+                    {submitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} />
+                        Submitting
+                      </>
+                    ) : (
+                      "Subscribe"
+                    )}
+                  </button>
+                </form>
+              </div>
+            )}
           </motion.div>
         </div>
       )}

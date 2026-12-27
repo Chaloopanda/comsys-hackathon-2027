@@ -21,7 +21,7 @@ export function HackathonPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-white text-[#1f2937]">
+      <div className="relative min-h-screen bg-[#f6f8fa] text-[#0f1d2a]">
         <Navbar onOpenNotify={() => setNotifyOpen(true)} />
 
         <main>
